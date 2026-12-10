@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "digest_contract_id": "rfc8785-jcs-sha256-v1",
+  "source_registry_ref": "research/SOURCE_REGISTRY.md",
+  "source_registry_blob_sha": "3bd94134fa321dc75c04f2c9c5a3ad570fc2e154",
+  "basis_document_ref": "research/process/JOBSYNC_AVITO_GATE_BR_ENTRY_BASIS_2026-09-18.md",
+  "basis_document_blob_sha": "5cfa1b9e4963e191437e102704115990ad66fac3",
+  "pilot_verdict_ref": "research/process/JOBSYNC_AVITO_RECONCILIATION_AND_PILOT_VERDICT_2026-09-18.md",
+  "pilot_verdict_blob_sha": "37902d06e93613a1766707b000b36d0018fc4b34",
+  "candidate_validation_id": "cv-avito-public-career-catalog-20260918-v1",
+  "source_id": "corp-avito",
+  "coverage_target_lineage_id": "avito-public-career-catalog",
+  "base_target_authority_generation": 0,
+  "base_current_target_ref_or_NONE": null,
+  "base_current_baseline_ref_or_NONE": null,
+  "base_current_baseline_digest_or_NONE": null,
+  "candidate_target_ref": "research/process/JOBSYNC_AVITO_GATE_BR_ENTRY_BASIS_2026-09-18.md#3-candidate-business-target",
+  "candidate_target": {
+    "coverage_target_schema_version": 1,
+    "coverage_target_lineage_id": "avito-public-career-catalog",
+    "coverage_target_revision": 1,
+    "source_id": "corp-avito",
+    "employer_scope": "AVITO_OFFICIAL_PUBLIC_CAREER_CATALOG",
+    "role_and_responsibility_families": [
+      "ALL_DISCOVERY_IDENTITIES"
+    ],
+    "geography_and_work_format_scope": "SOURCE_DECLARED_DOWNSTREAM_ELIGIBILITY",
+    "explicit_exclusions": [],
+    "recency_or_standing_scope": "CURRENT_OFFICIAL_CATALOG",
+    "material_dimensions": [
+      "exact_url",
+      "visible_title",
+      "source_category",
+      "route_membership"
+    ]
+  },
+  "candidate_execution_plan_ref": "research/process/JOBSYNC_AVITO_GATE_BR_ENTRY_BASIS_2026-09-18.md#4-candidate-execution-plan",
+  "candidate_execution_plan": {
+    "execution_plan_schema_version": 1,
+    "root_url": "https://career.avito.com/vacancies/",
+    "required_route_composition": "ROOT_PLUS_OBSERVED_CATEGORY_ROUTES",
+    "required_category_count": 19,
+    "method": "GET",
+    "allowed_hosts": [
+      "career.avito.com"
+    ],
+    "max_requests": 20,
+    "max_traversal_steps": 20,
+    "timeout_seconds": 20,
+    "max_retries": 0,
+    "max_redirects": 0,
+    "max_response_bytes": 2000000,
+    "allowed_content_types": [
+      "text/html"
+    ],
+    "requires_credentials": false,
+    "requires_session": false,
+    "detail_page_traversal": false
+  },
+  "contracts": {
+    "observation_schema_ref": "avito-enumeration-observation-v1",
+    "identity_contract_ref": "avito-exact-url-identity-v1",
+    "change_detection_contract_ref": "avito-enumeration-change-v1",
+    "material_projection_schema_ref": "avito-enumeration-projection-v1",
+    "accounting_contract_ref": "avito-root-category-exact-union-v1"
+  },
+  "handoff": {
+    "handoff_consumer_acceptance_ref": "CANDIDATE_ONLY_NON_MUTATING_UNACCEPTED",
+    "handoff_fingerprint": "candidate-all-exact-vacancies-no-pruning-v1",
+    "packet_schema_ref": "avito-pilot-candidate-packet-v1",
+    "explicitly_excluded_observation_count": 0
+  },
+  "shadow_validation_policy_ref": "avito-shadow-policy-pending-v1",
+  "revalidation_policy_ref": "avito-independent-revalidation-pending-v1",
+  "relevant_policy_digests": [
+    {
+      "ref": "PROJECT_CONTEXT.md",
+      "blob_sha": "c23704150f0c101215dc64afa792caa2d3d3007a"
+    },
+    {
+      "ref": "research/SOURCING_GATES.md",
+      "blob_sha": "61ba6d6daf32943fa499db570a6ff73beec50681"
+    },
+    {
+      "ref": "research/process/SOURCING_PROCESS_V2_1.md",
+      "blob_sha": "409b7890851e1ed66b998d1b48b883bf0bced31b"
+    },
+    {
+      "ref": "research/process/JOBSYNC_ZERO_TOUCH_PILOT_VALUE_AMENDMENT_2026-09-18.md",
+      "blob_sha": "3c960764b9d2c6c00c29f2cf78a76cbf000aa251"
+    }
+  ],
+  "authority": {
+    "authority_mode": "CANDIDATE_VALIDATION",
+    "coverage_authority": false,
+    "target_authority_generation": 0
+  },
+  "writes": {
+    "pipeline": false,
+    "application_log": false,
+    "source_sweep_log": false,
+    "employer_site": false
+  },
+  "expected_candidate_basis_digest": "29f4707083bef2d3c51feb613da00e6c15784ed3da75debe7c2131edb5830f23",
+  "expected_candidate_target_digest": "eb14714831fda9c8e2323913e5d61750bdb68f216a086220e3aef1de5016d805",
+  "expected_execution_plan_digest": "2c03f57025a2294aaad9c14f7abfcbca3e742d8c315bda9feec8af057c6e0425"
+}

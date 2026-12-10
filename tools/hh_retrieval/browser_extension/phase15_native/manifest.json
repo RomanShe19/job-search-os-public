@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Job Search OS Phase15 Native Capture",
+  "version": "0.2.4",
+  "description": "Local-only bounded HH browser capture plus explicitly authorized designated-resume E2E write support.",
+  "permissions": [
+    "webRequest"
+  ],
+  "host_permissions": [
+    "https://hh.ru/*",
+    "https://*.hh.ru/*",
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "service_worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://hh.ru/*",
+        "https://*.hh.ru/*"
+      ],
+      "js": [
+        "application_state_bridge.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://hh.ru/*",
+        "https://*.hh.ru/*"
+      ],
+      "js": [
+        "content.js",
+        "e2e_content.js",
+        "application_content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

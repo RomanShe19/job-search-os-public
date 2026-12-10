@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+repo_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+if [[ -n "${JOB_SEARCH_OS_PYTHON:-}" ]]; then
+    python_bin="$JOB_SEARCH_OS_PYTHON"
+elif [[ -x "$HOME/.local/share/job-search-os/venv/bin/python" ]]; then
+    python_bin="$HOME/.local/share/job-search-os/venv/bin/python"
+else
+    python_bin=python3
+fi
+export PYTHONPATH="$repo_root/tools/hh_retrieval/src:$repo_root/tools/resume_adaptation/src:$repo_root/tools/jobsync_quality${PYTHONPATH:+:$PYTHONPATH}"
+exec "$python_bin" -m hh_retrieval.vps_operator_cli "$@"

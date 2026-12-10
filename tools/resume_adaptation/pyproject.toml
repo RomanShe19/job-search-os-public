@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "resume-adaptation-runtime"
+version = "0.1.0"
+description = "Fact-safe, channel-aware resume adaptation planning runtime for Job Search OS"
+requires-python = ">=3.11"
+dependencies = [
+  'tzdata>=2024.1; platform_system == "Windows"',
+]
+
+[project.scripts]
+resume-adaptation-plan = "resume_adaptation.cli:main"
+resume-adaptation-hh-dry-run = "resume_adaptation.hh_dry_run_cli:main"
+resume-adaptation-hh-materialization-dry-run = "resume_adaptation.materialization_dry_run_cli:main"
+resume-adaptation-hh-m1-to-m2-dry-run = "resume_adaptation.materialization_from_m1_cli:main"
+resume-adaptation-hh-inventory-dry-run = "resume_adaptation.hh_inventory_cli:main"
+resume-adaptation-hh-curl-inventory-probe = "resume_adaptation.hh_curl_inventory_probe_cli:main"
+resume-adaptation-hh-render-contract-dry-run = "resume_adaptation.render_contract_cli:main"
+resume-adaptation-hh-field-contract-dry-run = "resume_adaptation.hh_native_field_contract_cli:main"
+resume-adaptation-hh-coverage-review-packet = "resume_adaptation.coverage_review_packet_cli:main"
+resume-adaptation-hh-coverage-review-decide = "resume_adaptation.coverage_review_decision_cli:main"
+resume-adaptation-hh-coverage-safe-replan = "resume_adaptation.coverage_safe_replan_cli:main"
+resume-adaptation-hh-presentation-semantics = "resume_adaptation.presentation_semantics_cli:main"
+resume-adaptation-hh-effective-readiness = "resume_adaptation.effective_readiness_cli:main"
+resume-adaptation-hh-reusable-variant-proposals = "resume_adaptation.reusable_variant_proposal_cli:main"
+resume-adaptation-hh-materialization-freshness = "resume_adaptation.materialization_freshness_cli:main"
+resume-adaptation-hh-post-m17-readiness = "resume_adaptation.post_m17_readiness_cli:main"
+resume-adaptation-hh-post-m20-readiness = "resume_adaptation.post_m20_readiness_cli:main"
+resume-adaptation-hh-browser-native-observe = "resume_adaptation.browser_native_resume_observation_cli:main"
+resume-adaptation-hh-first-write-foundations = "resume_adaptation.first_write_foundations_cli:main"
+resume-adaptation-hh-e2e-mvp = "resume_adaptation.hh_e2e_mvp_cli:main"
+resume-adaptation-hh-batch = "resume_adaptation.batch_execution:main"
+resume-adaptation-hh-batch-prepare = "resume_adaptation.batch_live_prepare:main"
+resume-adaptation-hh-extension-sync = "resume_adaptation.extension_runtime_sync:main"
+resume-adaptation-hh-semantic-pool = "resume_adaptation.semantic_operator:main"
+resume-adaptation-hh-semantic-slot-audit = "resume_adaptation.semantic_inventory:main"
+resume-adaptation-hh-semantic-slot-reconcile = "resume_adaptation.semantic_slot_reconcile:main"
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8,<9",
+  "ruff>=0.8,<1",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "../hh_retrieval/src", "../jobsync_quality"]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]

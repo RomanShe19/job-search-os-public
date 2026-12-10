@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "contract_id": "avito-candidate-handoff-v1",
+  "consumer_type": "ORCHESTRATED_PROCESS",
+  "mode": "NON_MUTATING_CANDIDATE_VALIDATION",
+  "source_id": "corp-avito",
+  "coverage_target_lineage_id": "avito-public-career-catalog",
+  "identity_basis": "PROVEN_CANONICAL_EXACT_URL",
+  "record_id_format": "corp-avito:url:<sha256(exact_url UTF-8)>",
+  "allowed_record_fields": [
+    "record_id",
+    "source_id",
+    "vacancy_id",
+    "exact_url",
+    "visible_title",
+    "source_category",
+    "identity_state",
+    "qualification_state"
+  ],
+  "identity_state": "STABLE",
+  "qualification_state": "UNASSESSED",
+  "explicitly_excluded_observation_count": 0,
+  "no_downstream_mutation": true,
+  "writes": {
+    "pipeline": false,
+    "application_log": false,
+    "source_sweep_log": false,
+    "employer_site": false
+  },
+  "shadow_policy": {
+    "policy_id": "avito-candidate-shadow-policy-v1",
+    "required_successful_windows": 2,
+    "minimum_start_separation_minutes": 30
+  },
+  "revalidation_policy": {
+    "policy_id": "avito-candidate-revalidation-policy-v1",
+    "ttl_minutes": 1440,
+    "max_successful_sweeps_after_anchor": 1
+  },
+  "expected_contract_fingerprint": "c3abbe67707b110fd6172b7d84e7e9d78cf54127fbc492c4b2a1cea6425c154d"
+}

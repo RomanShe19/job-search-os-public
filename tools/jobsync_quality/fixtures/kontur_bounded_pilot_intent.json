@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "pilot_id": "KONTUR-B2-CATALOG-20260917-V1",
+  "purpose": "Bounded read-only enumeration of the current official Kontur vacancy catalog for pilot evidence only",
+  "source_name": "Контур",
+  "source_registry_blob_sha": "7b25ef87c5314fbb533869c768cbb276acd4d40a",
+  "source_registry_entry_ref": "research/SOURCE_REGISTRY.md@7b25ef87c5314fbb533869c768cbb276acd4d40a#Tier1:Контур",
+  "value": {
+    "value_unit_ref": "one source-specific Kontur sweep sufficient for discovery and candidate handoff to normalization",
+    "baseline_ref": "research/process/JOBSYNC_KONTUR_PRE_PILOT_VALUE_BASELINE_2026-09-17.md",
+    "baseline_blob_sha": "bb8d9575a7879d81e620ba6a5bb66b4b47825203",
+    "manual_elapsed_seconds": 245,
+    "manual_list_boundary_count": 35,
+    "manual_detailed_review_count": 4,
+    "manual_candidate_handoff_count": 3,
+    "manual_duplicate_count": 0,
+    "manual_validation_failure_count": 1,
+    "avoidable_manual_waste_seconds": null,
+    "hypothesis": "Public catalog enumeration and exact-link structuring can reduce active manual browsing and/or improve discovery coverage or error rate without reducing recall",
+    "production_value_threshold_ref": "JOBSYNC_CEO_COUNCIL_IMPLEMENTATION_PLAN_2026-09-17.md#2.1"
+  },
+  "scope": {
+    "description": "Exactly one GET of https://kontur.ru/career/vacancies; enumerate exact /career/vacancies/<id> links and their visible titles/sections; do not fetch detail pages",
+    "stop_condition": "Stop after the first terminal catalog response and one local parse pass; no detail-page traversal"
+  },
+  "route_smoke": {
+    "state": "PROVEN_PUBLIC",
+    "url": "https://kontur.ru/career/vacancies",
+    "checked_at": "2026-09-17T20:09:53Z",
+    "official_source": true
+  },
+  "network": {
+    "method": "GET",
+    "allowed_hosts": [
+      "kontur.ru"
+    ],
+    "max_requests": 1,
+    "max_traversal_steps": 1,
+    "timeout_seconds": 20,
+    "max_retries": 0,
+    "max_redirects": 0,
+    "max_response_bytes": 2000000,
+    "allowed_content_types": [
+      "text/html"
+    ]
+  },
+  "authority": {
+    "public_source_basis": "Current official Kontur career vacancy catalog route proof on 2026-09-17",
+    "requires_credentials": false,
+    "requires_session": false
+  },
+  "retention": {
+    "commit_raw_full_site": false,
+    "commit_authenticated_content": false,
+    "local_retention_hours": 0
+  },
+  "writes": {
+    "pipeline": false,
+    "application_log": false,
+    "source_sweep_log": false,
+    "employer_site": false
+  },
+  "prohibited_features": {
+    "captcha_solving": false,
+    "proxy_rotation": false,
+    "stealth_escalation": false,
+    "webdriver_cdp": false,
+    "fingerprint_spoofing": false
+  }
+}

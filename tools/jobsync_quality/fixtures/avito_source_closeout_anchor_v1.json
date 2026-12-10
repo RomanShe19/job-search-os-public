@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "closeout_version": 1,
+  "source_id": "corp-avito",
+  "coverage_target_lineage_id": "avito-public-career-catalog",
+  "target_authority_generation": 1,
+  "consumer_event_ref": "tools/jobsync_quality/.runtime/avito_br/accepted_generations/corp-avito/avito-public-career-catalog/1/consumer_events/consume-pass-g1-32a926c5c7d95231.json",
+  "consumer_event_digest": "1265c51af9e8bd77da1c3fe06202b4dcf26c4fe5b11fa3b10e108c5004b09d80",
+  "downstream_intake_ref": "tools/jobsync_quality/.runtime/avito_br/accepted_generations/corp-avito/avito-public-career-catalog/1/normalization_intake/mutations/normalization-intake-g1-aaf7e2632afaac28.json",
+  "downstream_readback_digest": "763d6f75b82e6c4cb9aab33dcd78cf0c7c8836a2322415a7ffa554f8c69bec66",
+  "consumer_apply_receipt_ref": "tools/jobsync_quality/.runtime/avito_br/cv-avito-public-career-catalog-20260918-v3/generation1_consumer_apply_v1/consumer_apply_receipt.json",
+  "consumer_apply_receipt_digest": "fd2d4b2ef56ae811488cddf9ef98cab95a53fa6d83d914c438775b6d4e71f12a",
+  "consumer_watermark": 1,
+  "expected_observation_count": 133,
+  "source_sweep_log_mutation_authority": false,
+  "pipeline_mutation_authority": false,
+  "application_log_mutation_authority": false,
+  "employer_site_write_authority": false,
+  "external_write_authority": false,
+  "closeout_ref": "tools/jobsync_quality/.runtime/avito_br/accepted_generations/corp-avito/avito-public-career-catalog/1/operability/source_closeout_v1.json",
+  "repo_bindings": [
+    {
+      "ref": "research/process/JOBSYNC_AVITO_V3_GENERATION1_CONSUMER_ACCEPTANCE_2026-09-18.md",
+      "blob_sha": "fd58c9a7767658b63c56f26df0095e7f6c8fba0f"
+    },
+    {
+      "ref": "research/process/JOBSYNC_ACCELERATED_EXECUTION_DECISION_2026-09-19.md",
+      "blob_sha": "461402c02771a47cc7fd629ae3cde5eab2f1dffa"
+    },
+    {
+      "ref": "tools/jobsync_quality/fixtures/avito_v3_generation1_consumer_apply_anchor_v1.json",
+      "blob_sha": "5c90c25fbe86dc5ad8cd7abff5f87c7e6b27a294"
+    },
+    {
+      "ref": "tools/jobsync_quality/jobsync_quality/avito_generation_consumer_apply.py",
+      "blob_sha": "d32155f7d949b8e5ff5e23a52dfa21f8f2a89b7b"
+    },
+    {
+      "ref": "research/process/JOBSYNC_CEO_COUNCIL_IMPLEMENTATION_PLAN_2026-09-17.md",
+      "blob_sha": "25781d672b72b16d7462cda20bb9f8bdd56815f6"
+    },
+    {
+      "ref": "tools/jobsync_quality/jobsync_quality/avito_source_closeout.py",
+      "blob_sha": "d25c6c074e736b986da9ea26830ae6f9094b1d51"
+    }
+  ]
+}

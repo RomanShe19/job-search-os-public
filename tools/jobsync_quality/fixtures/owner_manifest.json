@@ -1,0 +1,39 @@
+{
+  "schema_version": 2,
+  "jobsync_baseline_commit": "f8fb23a46d83ea7df6cf7c864e9c29d4971e7e8b",
+  "global_eval_runner": {
+    "repository": "RomanShe19/codex-global-os-contract",
+    "repository_commit": "2943cc3bfdb0286be38dffd7e87b4e509916fe40",
+    "path": "shared/evals/eval_runner.py",
+    "file_hash_algorithm": "git-blob-sha1",
+    "file_hash": "0b07ac1aa7dcd1d7ed449ce6c1e452aba09a80ea"
+  },
+  "gold_suite_hash_contract": "utf8-lf-normalized-sha256-v1",
+  "gold_suite_sha256": "def71903b6479ade24fcb18bb6a1298bb61ec7ebcc6210ac31c2cac1599f14fa",
+  "evaluation_runtime": {
+    "kind": "DETERMINISTIC_PYTHON",
+    "model": "NONE",
+    "effort": "N/A",
+    "version_evidence": "USER_LOCAL_ACCEPTANCE_RECEIPT"
+  },
+  "evaluation_authority": {
+    "critical_factual_security_ready": "DETERMINISTIC_OR_HUMAN",
+    "external_model_grader_egress": "SANITIZED_PUBLIC_ONLY"
+  },
+  "master_resume_authority": {
+    "registry_path": "research/CANDIDATE_EVIDENCE_REGISTRY.md",
+    "canonical_owner": "Master resume",
+    "content_hash": "sha256:642547badc468d724b436c17828ee59f5f0802809c4cb9c77796ae8fa434b05d"
+  },
+  "owner_blobs": {
+    "AGENTS.md": "e49010721047e6829106343e8f000c11971c1f65",
+    "PROJECT_CONTEXT.md": "d0a06d04bb46cc658af415a36b10f8be156ce4e6",
+    "research/CANDIDATE_EVIDENCE_REGISTRY.md": "adc799d534fefb9dcd39111a154aa7ee7ad6201e",
+    "research/SOURCE_REGISTRY.md": "ebfbcfe27ea83ed57cf302dcc202ede98a8dcdb3",
+    "research/SOURCING_GATES.md": "29ebe9413243c1d449a4a5972d1893d51a2b8319",
+    "research/process/SOURCING_PROCESS_V2_1.md": "409b7890851e1ed66b998d1b48b883bf0bced31b",
+    "research/process/APPLICATION_WORKFLOW_CEO_COUNCIL_MINIMAL_SCHEMA_2026-09-06.md": "395cb2cf905de8f70b0b4ff1a6eed62aefd06dbf",
+    "research/process/JOBSYNC_CEO_COUNCIL_DECISION_2026-09-17.md": "e972aacf9afaf3e4ed8f02692e7346dca1bf2d6f",
+    "research/process/JOBSYNC_CEO_COUNCIL_IMPLEMENTATION_PLAN_2026-09-17.md": "25781d672b72b16d7462cda20bb9f8bdd56815f6"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "scope_revision": "phase8-v1",
+  "precision_lanes": [
+    {
+      "lane_id": "project-manager",
+      "family": "project",
+      "search_text": "Project Manager"
+    },
+    {
+      "lane_id": "it-project-manager",
+      "family": "it_project",
+      "search_text": "IT Project Manager"
+    },
+    {
+      "lane_id": "technical-project-manager",
+      "family": "technical_project",
+      "search_text": "Technical Project Manager"
+    },
+    {
+      "lane_id": "delivery-manager",
+      "family": "delivery",
+      "search_text": "Delivery Manager"
+    },
+    {
+      "lane_id": "service-delivery-manager",
+      "family": "service_delivery",
+      "search_text": "Service Delivery Manager"
+    },
+    {
+      "lane_id": "implementation-manager",
+      "family": "implementation",
+      "search_text": "Implementation Manager"
+    },
+    {
+      "lane_id": "integration-manager",
+      "family": "integration",
+      "search_text": "Integration Manager"
+    },
+    {
+      "lane_id": "ru-manager-projects",
+      "family": "russian_pm",
+      "search_text": "Менеджер проектов"
+    },
+    {
+      "lane_id": "ru-project-lead",
+      "family": "russian_pm",
+      "search_text": "Руководитель проектов"
+    },
+    {
+      "lane_id": "ru-it-project-lead",
+      "family": "russian_pm",
+      "search_text": "Руководитель IT-проектов"
+    },
+    {
+      "lane_id": "ru-implementation",
+      "family": "russian_implementation",
+      "search_text": "Менеджер по внедрению"
+    },
+    {
+      "lane_id": "ru-integration-projects",
+      "family": "integration",
+      "search_text": "Интеграционные проекты"
+    },
+    {
+      "lane_id": "launch-discovery",
+      "family": "launch_discovery",
+      "search_text": "Запуск проектов"
+    },
+    {
+      "lane_id": "onboarding-discovery",
+      "family": "onboarding_discovery",
+      "search_text": "Onboarding Project Manager"
+    },
+    {
+      "lane_id": "client-integration-discovery",
+      "family": "client_integration_discovery",
+      "search_text": "Клиентские интеграции"
+    }
+  ],
+  "geography_lanes": [
+    {
+      "lane_id": "moscow_accepted_formats",
+      "location_scope": "moscow",
+      "work_format_scope": "accepted_formats"
+    },
+    {
+      "lane_id": "russia_remote",
+      "location_scope": "russia",
+      "work_format_scope": "remote_only"
+    }
+  ],
+  "control": {
+    "control_id": "broad-role-control",
+    "selector_kind": "professional_role_filter_cluster",
+    "professional_scope": [
+      "project_management",
+      "delivery",
+      "implementation",
+      "integration"
+    ],
+    "recency_days": 30,
+    "geography_lane_ids": [
+      "moscow_accepted_formats",
+      "russia_remote"
+    ],
+    "partition_strategy": "geography_x_professional_scope",
+    "sample_rule": "ALL_IF_LE_SAMPLE_SIZE_ELSE_RANDOM_SAMPLE_SIZE",
+    "sample_size": 100,
+    "random_seed": 20260821
+  },
+  "sorting": "publication_time_desc",
+  "max_page": 9,
+  "convergence_policy": "phase6-strict-full-reread-v1",
+  "control_only_stage": "RAW_BEFORE_L0_L1",
+  "control_ground_truth_destination": "PHASE10_GROUND_TRUTH"
+}

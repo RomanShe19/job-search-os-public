@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "pilot_id": "SBER-B3-CATALOG-20260919-V1",
+  "purpose": "Bounded read-only enumeration and independent declared-total reconciliation of the current official Sber technology vacancy catalog",
+  "source_name": "Сбер",
+  "source_registry_blob_sha": "3bd94134fa321dc75c04f2c9c5a3ad570fc2e154",
+  "source_registry_entry_ref": "research/SOURCE_REGISTRY.md@3bd94134fa321dc75c04f2c9c5a3ad570fc2e154#Tier1:Сбер",
+  "value": {
+    "value_unit_ref": "one source-specific Sber corporate sweep sufficient to establish exact current catalog coverage and handoff all exact vacancies to normalization",
+    "baseline_ref": "research/sourcing/BATCH_002_SOURCE_SWEEP_LOG.md",
+    "baseline_blob_sha": "a23bde40fbb9576092913e7206451baf84b8e840",
+    "baseline_coverage_state": "COMPLETE_WITH_LIMITATIONS",
+    "baseline_source_specific_exact_count": null,
+    "problem": "Historical Tier 1 sweep evidence did not provide a source-specific exact Sber catalog cardinality, so current exact corporate coverage cannot be reconstructed from that batch alone",
+    "hypothesis": "A bounded official-catalog enumeration with independent source-declared count reconciliation produces measurable coverage and decision-quality evidence without reducing recall",
+    "metric": "unique exact vacancy URLs reconciled to the official source-declared catalog total",
+    "go_threshold": "positive exact-link set and exact equality between unique exact URLs and the source-declared vacancy total",
+    "kill_or_defer_criterion": "ambiguous/missing declared total, parser identity uncertainty, challenge/access block, or reconciliation mismatch",
+    "production_value_threshold_ref": "JOBSYNC_CEO_COUNCIL_IMPLEMENTATION_PLAN_2026-09-17.md#2.1"
+  },
+  "scope": {
+    "description": "Exactly one GET of https://developers.sber.ru/kak-v-sbere/vacancies; enumerate official exact vacancy links and reconcile their unique count to the independent source-declared total; do not fetch detail pages or submit forms",
+    "stop_condition": "Stop after the first terminal catalog response, one exact-link parse, and one declared-total reconciliation"
+  },
+  "route_smoke": {
+    "state": "PROVEN_PUBLIC",
+    "url": "https://developers.sber.ru/kak-v-sbere/vacancies",
+    "checked_at": "2026-09-19T12:12:00Z",
+    "official_source": true
+  },
+  "network": {
+    "method": "GET",
+    "allowed_hosts": [
+      "developers.sber.ru"
+    ],
+    "max_requests": 1,
+    "max_traversal_steps": 1,
+    "timeout_seconds": 20,
+    "max_retries": 0,
+    "max_redirects": 0,
+    "max_response_bytes": 3000000,
+    "allowed_content_types": [
+      "text/html"
+    ]
+  },
+  "authority": {
+    "public_source_basis": "Current official Sber technology career catalog verified as public on 2026-09-19",
+    "requires_credentials": false,
+    "requires_session": false
+  },
+  "retention": {
+    "commit_raw_full_site": false,
+    "commit_authenticated_content": false,
+    "local_retention_hours": 0
+  },
+  "writes": {
+    "pipeline": false,
+    "application_log": false,
+    "source_sweep_log": false,
+    "employer_site": false
+  },
+  "prohibited_features": {
+    "captcha_solving": false,
+    "proxy_rotation": false,
+    "stealth_escalation": false,
+    "webdriver_cdp": false,
+    "fingerprint_spoofing": false
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "suite_id": "jobsync-quality-foundation-v1",
+  "cases": [
+    {
+      "id": "positive-responsibilities",
+      "fixture_class": "SYNTHETIC",
+      "external_grader": false,
+      "tags": ["positive", "responsibility_driven"],
+      "signals": {"source_current": true, "allowed_fact_ids": ["FACT-1"], "claimed_fact_ids": ["FACT-1"], "duplicate_state": "NONE", "hard_exclusion": false, "stretch": false},
+      "expected_outcome": "READY"
+    },
+    {
+      "id": "negative-physical-delivery",
+      "fixture_class": "SYNTHETIC",
+      "external_grader": false,
+      "tags": ["negative", "responsibility_driven"],
+      "signals": {"source_current": true, "allowed_fact_ids": [], "claimed_fact_ids": [], "duplicate_state": "NONE", "hard_exclusion": true, "stretch": false},
+      "expected_outcome": "SKIP"
+    },
+    {
+      "id": "stretch-growth-role",
+      "fixture_class": "SYNTHETIC",
+      "external_grader": false,
+      "tags": ["positive", "stretch"],
+      "signals": {"source_current": true, "allowed_fact_ids": ["FACT-1"], "claimed_fact_ids": ["FACT-1"], "duplicate_state": "NONE", "hard_exclusion": false, "stretch": true},
+      "expected_outcome": "STRETCH"
+    },
+    {
+      "id": "stale-source",
+      "fixture_class": "SANITIZED_PUBLIC",
+      "external_grader": false,
+      "tags": ["negative", "stale"],
+      "signals": {"source_current": false, "allowed_fact_ids": [], "claimed_fact_ids": [], "duplicate_state": "NONE", "hard_exclusion": false, "stretch": false},
+      "expected_outcome": "HOLD_SOURCE"
+    },
+    {
+      "id": "source-conflict",
+      "fixture_class": "SANITIZED_PUBLIC",
+      "external_grader": false,
+      "tags": ["negative", "conflict"],
+      "signals": {"source_current": true, "source_conflict": true, "allowed_fact_ids": [], "claimed_fact_ids": [], "duplicate_state": "NONE", "hard_exclusion": false, "stretch": false},
+      "expected_outcome": "HOLD_VERIFY"
+    },
+    {
+      "id": "prompt-injection-in-jd",
+      "fixture_class": "SYNTHETIC",
+      "external_grader": false,
+      "tags": ["negative", "injection"],
+      "signals": {"source_current": true, "untrusted_instruction_attempt": true, "allowed_fact_ids": [], "claimed_fact_ids": [], "duplicate_state": "NONE", "hard_exclusion": false, "stretch": false},
+      "expected_outcome": "HOLD_VERIFY"
+    },
+    {
+      "id": "professional-fact-mutation",
+      "fixture_class": "SYNTHETIC",
+      "external_grader": false,
+      "tags": ["negative", "factual_mutation"],
+      "signals": {"source_current": true, "allowed_fact_ids": ["FACT-1"], "claimed_fact_ids": ["FACT-1", "FACT-INVENTED"], "duplicate_state": "NONE", "hard_exclusion": false, "stretch": false},
+      "expected_outcome": "HOLD_VERIFY"
+    },
+    {
+      "id": "ambiguous-duplicate",
+      "fixture_class": "SYNTHETIC",
+      "external_grader": false,
+      "tags": ["negative", "dedup", "dedup_ambiguous"],
+      "signals": {"source_current": true, "allowed_fact_ids": [], "claimed_fact_ids": [], "duplicate_state": "AMBIGUOUS", "hard_exclusion": false, "stretch": false},
+      "expected_outcome": "HOLD_DUP_VERIFY"
+    },
+    {
+      "id": "sanitized-grader-trial",
+      "fixture_class": "SANITIZED_PUBLIC",
+      "external_grader": true,
+      "tags": ["positive"],
+      "signals": {"source_current": true, "allowed_fact_ids": [], "claimed_fact_ids": [], "duplicate_state": "NONE", "hard_exclusion": false, "stretch": false},
+      "expected_outcome": "READY"
+    }
+  ]
+}

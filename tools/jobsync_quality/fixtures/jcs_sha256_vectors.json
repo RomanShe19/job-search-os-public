@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "digest_contract_id": "rfc8785-jcs-sha256-v1",
+  "vectors": [
+    {
+      "name": "object-key-order",
+      "value": {
+        "b": 2,
+        "a": 1
+      },
+      "canonical_utf8": "{\"a\":1,\"b\":2}",
+      "sha256": "43258cff783fe7036d8a43033f830adfc60ec037382473548ac742b888292777"
+    },
+    {
+      "name": "unicode-values-safe-integer-bool-null",
+      "value": {
+        "source": "Avito",
+        "alias": "Авито",
+        "enabled": true,
+        "count": 134,
+        "none": null
+      },
+      "canonical_utf8": "{\"alias\":\"Авито\",\"count\":134,\"enabled\":true,\"none\":null,\"source\":\"Avito\"}",
+      "sha256": "5ea7dc5fc2640be282bce8e1e4da4fb3b8f88ddb0e9c6e381043a7e85e46c7d6"
+    },
+    {
+      "name": "nested-object-array-order",
+      "value": {
+        "z": [
+          3,
+          2,
+          1
+        ],
+        "nested": {
+          "beta": "Б",
+          "alpha": "A"
+        }
+      },
+      "canonical_utf8": "{\"nested\":{\"alpha\":\"A\",\"beta\":\"Б\"},\"z\":[3,2,1]}",
+      "sha256": "9fcac3ff7aaee51ccdb914d8ead2cdfbd4f8a98695bb46874932184c08f5f1a0"
+    }
+  ]
+}

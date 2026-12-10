@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "scope_revision": "hh-operator-production-v1",
+  "phase8_scope_revision": "phase8-v2-remediation",
+  "precision_lane_ids": [
+    "project-manager",
+    "it-project-manager",
+    "technical-project-manager",
+    "delivery-manager",
+    "service-delivery-manager",
+    "implementation-manager",
+    "integration-manager",
+    "ru-manager-projects",
+    "ru-project-lead",
+    "ru-it-project-lead",
+    "ru-implementation",
+    "ru-integration-projects",
+    "launch-discovery",
+    "onboarding-discovery",
+    "client-integration-discovery",
+    "ru-project-administrator-delivery",
+    "product-owner-1c-delivery"
+  ],
+  "geography_lane_ids": [
+    "moscow_accepted_formats",
+    "russia_remote"
+  ],
+  "control_professional_role_ids": [
+    "107"
+  ],
+  "max_page": 9
+}

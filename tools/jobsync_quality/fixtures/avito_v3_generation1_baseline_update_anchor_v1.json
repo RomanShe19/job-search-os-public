@@ -1,0 +1,66 @@
+{
+  "apply_receipt_ref": "tools/jobsync_quality/.runtime/avito_br/cv-avito-public-career-catalog-20260918-v3/generation1_baseline_update_apply_v1/baseline_update_apply_receipt.json",
+  "apply_version": 1,
+  "automated_source_sweep_log_authority": false,
+  "baseline_update_event_ref": "tools/jobsync_quality/.runtime/avito_br/accepted_generations/corp-avito/avito-public-career-catalog/1/baseline_updates/events/baseline-update-g1-f9a29e8871492f15.json",
+  "baseline_update_id": "baseline-update-g1-f9a29e8871492f15",
+  "baseline_update_semantic_key": "corp-avito|avito-public-career-catalog|1|composite-sweep-g1-468543a3e4c53e94",
+  "baseline_update_sequence": 1,
+  "candidate_baseline_ref": "tools/jobsync_quality/.runtime/avito_br/accepted_generations/corp-avito/avito-public-career-catalog/1/baseline_updates/candidates/baseline-update-g1-f9a29e8871492f15.baseline.json",
+  "carry_forward_not_observed": true,
+  "composite_sweep_id": "composite-sweep-g1-468543a3e4c53e94",
+  "composite_terminal_digest": "f5b42bb25d13498df57a2c2bca8b0d8b08ceaa256781fe871db552986b3833d5",
+  "composite_terminal_ref": "tools/jobsync_quality/.runtime/avito_br/accepted_generations/corp-avito/avito-public-career-catalog/1/composite_sweeps/terminals/composite-sweep-g1-468543a3e4c53e94.json",
+  "coverage_target_lineage_id": "avito-public-career-catalog",
+  "expected_changed": 1,
+  "expected_composite_unique": 133,
+  "expected_cutover_head_event_id_or_NONE": null,
+  "expected_disappeared_confirmed": 0,
+  "expected_lineage_mutation_fence_epoch": 0,
+  "expected_new": 0,
+  "expected_not_observed": 2,
+  "expected_output_baseline_stable": 135,
+  "expected_parent_baseline_stable": 135,
+  "expected_root_total": 133,
+  "expected_source_global_head_event_id_or_NONE": null,
+  "expected_successful_production_sweeps_since_accept": 1,
+  "expected_target_transition_head_event_id": "target-accept-g1-a0700a54160d656e",
+  "expected_unchanged": 132,
+  "observation_packet_digest": "140b35565a940c6f0477486e3858ac69ae5d7841559babbbdbc29ba745e3771f",
+  "observation_packet_ref": "tools/jobsync_quality/.runtime/avito_br/accepted_generations/corp-avito/avito-public-career-catalog/1/composite_sweeps/artifacts/composite-sweep-g1-468543a3e4c53e94/observation_packet.json",
+  "parent_baseline_digest": "c4fa29808f5815273b833ed6e04f194ad2d8c5243743a4dbdce1df8a2501477d",
+  "parent_baseline_ref": "tools/jobsync_quality/.runtime/avito_br/cv-avito-public-career-catalog-20260918-v3/handoff_baseline_seed/candidate_baseline.json",
+  "production_delivery_mutation_authority": false,
+  "reconciliation_receipt_digest": "416648534109a4e5c3104f96ba5a659979f993c7a234a9b685207ef3f8fb9a40",
+  "reconciliation_receipt_ref": "tools/jobsync_quality/.runtime/avito_br/accepted_generations/corp-avito/avito-public-career-catalog/1/composite_sweeps/artifacts/composite-sweep-g1-468543a3e4c53e94/independent_reconciliation_receipt.json",
+  "repo_bindings": [
+    {
+      "blob_sha": "f7e4edbee398f6b2ee7bc86d8371d57f0d36cd2b",
+      "ref": "research/process/JOBSYNC_AVITO_V3_GENERATION1_PRODUCTION_RETRIEVAL_ACCEPTANCE_2026-09-18.md"
+    },
+    {
+      "blob_sha": "25781d672b72b16d7462cda20bb9f8bdd56815f6",
+      "ref": "research/process/JOBSYNC_CEO_COUNCIL_IMPLEMENTATION_PLAN_2026-09-17.md"
+    },
+    {
+      "blob_sha": "16b1b0a7bcc09ecd1b3989da388b193e40f1470c",
+      "ref": "tools/jobsync_quality/fixtures/avito_v3_generation1_production_retrieval_anchor_v1.json"
+    },
+    {
+      "blob_sha": "3408f6bf174c872e8271fc0379a8bab5a49f382b",
+      "ref": "tools/jobsync_quality/jobsync_quality/avito_generation_production_retrieval.py"
+    },
+    {
+      "blob_sha": "c7cd277145406351ecf83f1c55d09398a446e29f",
+      "ref": "tools/jobsync_quality/jobsync_quality/avito_generation_baseline_update.py"
+    }
+  ],
+  "retrieval_acceptance_ref": "research/process/JOBSYNC_AVITO_V3_GENERATION1_PRODUCTION_RETRIEVAL_ACCEPTANCE_2026-09-18.md",
+  "schema_version": 1,
+  "seed_max_successful_sweeps": 1,
+  "seed_revalidation_expires_at": "2026-09-19T11:45:08.191549Z",
+  "source_id": "corp-avito",
+  "target_accept_event_digest": "b279097ef491b513faa9f20c616f586c0f25144e1e947705492d52067f1395a1",
+  "target_accept_event_id": "target-accept-g1-a0700a54160d656e",
+  "target_authority_generation": 1
+}

@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "apply_version": 1,
+  "source_id": "corp-avito",
+  "coverage_target_lineage_id": "avito-public-career-catalog",
+  "candidate_validation_id": "cv-avito-public-career-catalog-20260918-v3",
+  "candidate_validation_basis_digest": "d72b059930a87635283eb7e841f0ff1d9461f911f1017812435b51a53c5c88da",
+  "readiness_acceptance_ref": "research/process/JOBSYNC_AVITO_V3_GENESIS_TARGET_ACCEPT_READINESS_V2_ACCEPTANCE_2026-09-18.md",
+  "readiness_receipt_ref": "tools/jobsync_quality/.runtime/avito_br/cv-avito-public-career-catalog-20260918-v3/genesis_target_accept_readiness_v2/readiness_receipt.json",
+  "proposed_target_accept_ref": "tools/jobsync_quality/.runtime/avito_br/cv-avito-public-career-catalog-20260918-v3/genesis_target_accept_readiness_v2/proposed_target_accept.json",
+  "expected_readiness_receipt_payload_digest": "166ce99b2e9e5d1235effa5ebfaab65cfb7505810c8c6bf97506edcfd6904ea5",
+  "expected_proposed_target_accept_digest": "b19acf2feee12c3251004708da2f58005ffcd9a6bd4d0583062dfe3f7a0c894f",
+  "production_handoff_acceptance_owner_ref": "research/process/JOBSYNC_AVITO_V3_PRODUCTION_HANDOFF_ACCEPTANCE_2026-09-18.md",
+  "production_handoff_contract_fingerprint": "c265a6eaaf656b4ec1062c1aa4ac42a3ac03ee266cc95cbdbcc008e4290e9453",
+  "target_accept_semantic_key": "corp-avito|avito-public-career-catalog|cv-avito-public-career-catalog-20260918-v3|GENESIS|1",
+  "target_accept_event_id": "target-accept-g1-a0700a54160d656e",
+  "expected_current_target_authority_generation": 0,
+  "intended_target_authority_generation": 1,
+  "cutover_terminal_ref_or_GENESIS": "GENESIS",
+  "lineage_mutation_fence_epoch_at_accept": 0,
+  "consumer_watermark_genesis": 0,
+  "source_global_blocker_namespace": "source_global/corp-avito/events",
+  "target_transition_namespace": "target_transitions/corp-avito/avito-public-career-catalog/events",
+  "expected_source_global_head_event_id_or_NONE": null,
+  "expected_target_transition_head_event_id_or_NONE": null,
+  "serialization_contract": "SOURCE_AUTHORITY_FILE_LOCK_V1",
+  "repo_bindings": [
+    {
+      "ref": "AGENTS.md",
+      "blob_sha": "0f9436269f41e10722de24617562b528eb92e250"
+    },
+    {
+      "ref": "research/process/JOBSYNC_CEO_COUNCIL_DECISION_2026-09-17.md",
+      "blob_sha": "e972aacf9afaf3e4ed8f02692e7346dca1bf2d6f"
+    },
+    {
+      "ref": "PROJECT_CONTEXT.md",
+      "blob_sha": "c23704150f0c101215dc64afa792caa2d3d3007a"
+    },
+    {
+      "ref": "research/SOURCE_REGISTRY.md",
+      "blob_sha": "3bd94134fa321dc75c04f2c9c5a3ad570fc2e154"
+    },
+    {
+      "ref": "research/SOURCING_GATES.md",
+      "blob_sha": "61ba6d6daf32943fa499db570a6ff73beec50681"
+    },
+    {
+      "ref": "research/process/SOURCING_PROCESS_V2_1.md",
+      "blob_sha": "409b7890851e1ed66b998d1b48b883bf0bced31b"
+    },
+    {
+      "ref": "research/process/JOBSYNC_CEO_COUNCIL_IMPLEMENTATION_PLAN_2026-09-17.md",
+      "blob_sha": "25781d672b72b16d7462cda20bb9f8bdd56815f6"
+    },
+    {
+      "ref": "research/process/JOBSYNC_AVITO_V3_GENESIS_READINESS_BR7_CORRECTION_2026-09-18.md",
+      "blob_sha": "340e6e8f9814d1c305291335cafdfb1d64ed245e"
+    },
+    {
+      "ref": "research/process/JOBSYNC_AVITO_V3_PRODUCTION_HANDOFF_ACCEPTANCE_2026-09-18.md",
+      "blob_sha": "de8eef668342e792d44a5c74ceaf811d54b16560"
+    },
+    {
+      "ref": "research/process/JOBSYNC_AVITO_V3_GENESIS_TARGET_ACCEPT_READINESS_V2_ACCEPTANCE_2026-09-18.md",
+      "blob_sha": "e784292e68e5222550772bae0a76d11453694c8f"
+    },
+    {
+      "ref": "tools/jobsync_quality/fixtures/avito_br_candidate_basis_v3.json",
+      "blob_sha": "febba28d7b78ece3dfe03affade51f41d0f9efeb"
+    },
+    {
+      "ref": "tools/jobsync_quality/fixtures/avito_v3_validation_pass_anchor.json",
+      "blob_sha": "3ca29582fa199e41fb3f72f426cfe37fda81e252"
+    },
+    {
+      "ref": "tools/jobsync_quality/fixtures/avito_v3_genesis_target_accept_readiness_anchor_v2.json",
+      "blob_sha": "07c6c9c9dcecbe8d41f3d5f1586928ababfd34de"
+    },
+    {
+      "ref": "tools/jobsync_quality/fixtures/avito_production_handoff_contract_v1.json",
+      "blob_sha": "40c36eecb15d100b9f16870bfd86d65c0083c43f"
+    }
+  ]
+}

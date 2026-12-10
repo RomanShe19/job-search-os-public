@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "contract_id": "yandex-pagination-probe-v1",
+  "source_id": "corp-yandex",
+  "coverage_target_lineage_id": "yandex-project-tech-manager-filter",
+  "start_url": "https://yandex.ru/jobs/vacancies?profession=project-manager&profession=tech-manager",
+  "network": {
+    "method": "GET",
+    "allowed_hosts": [
+      "yandex.ru"
+    ],
+    "max_requests": 5,
+    "timeout_seconds": 20,
+    "max_retries": 0,
+    "max_redirects": 0,
+    "max_response_bytes": 3000000,
+    "allowed_content_types": [
+      "text/html"
+    ]
+  },
+  "pagination": {
+    "source_derived_href_only": true,
+    "required_path": "/jobs/vacancies",
+    "required_professions": [
+      "project-manager",
+      "tech-manager"
+    ],
+    "allow_rel_next": true,
+    "allow_numeric_anchor": true,
+    "guess_query_parameters": false,
+    "single_page_never_proves_exhaustive": true
+  },
+  "accepted_pilot_evidence": {
+    "accepted_exact_head": "cec0b420c58e3a7f3b46a074dea6776768d72726",
+    "run_id": "YANDEX-20260919T164131Z-cd55ea11",
+    "observed_page_unique_count": 17,
+    "candidate_packet_sha256": "a01bdade35ed9e31071d6d9da4f371c80f108f81020a5995913441fb37cba5ed",
+    "terminal_receipt_sha256": "0e7adbc8072167f72c719699ad6e9cd39728498635ce751696c3b8f610d4ec27",
+    "pilot_state": "PILOT_PARTIAL"
+  },
+  "authority": {
+    "coverage_authority": false,
+    "source_sweep_log_mutation_authority": false,
+    "pipeline_mutation_authority": false,
+    "application_log_mutation_authority": false,
+    "employer_site_write_authority": false,
+    "external_write_authority": false
+  },
+  "repo_bindings": [
+    {
+      "ref": "research/SOURCE_REGISTRY.md",
+      "blob_sha": "c4805d4a160229dc14c5556033bbeeb726c6e2cb"
+    },
+    {
+      "ref": "research/process/JOBSYNC_CEO_COUNCIL_IMPLEMENTATION_PLAN_2026-09-17.md",
+      "blob_sha": "25781d672b72b16d7462cda20bb9f8bdd56815f6"
+    },
+    {
+      "ref": "research/process/JOBSYNC_ACCELERATED_EXECUTION_DECISION_2026-09-19.md",
+      "blob_sha": "c343f8059e0e23122f83d3ff64ab7d6a4b1fee31"
+    },
+    {
+      "ref": "research/process/JOBSYNC_ACCELERATED_WAVE_AVITO_SBER_YANDEX_ACCEPTANCE_2026-09-19.md",
+      "blob_sha": "972800c656ea321de59bc715ce93b9cbb9a1f896"
+    },
+    {
+      "ref": "tools/jobsync_quality/jobsync_quality/yandex_pilot.py",
+      "blob_sha": "5d927e4293305b8c0e5de182d6a75c26c3ba536e"
+    },
+    {
+      "ref": "tools/jobsync_quality/jobsync_quality/yandex_pagination_probe.py",
+      "blob_sha": "c0814f92cabd5c9ba32d4bc995c011562ae5ad52"
+    }
+  ]
+}

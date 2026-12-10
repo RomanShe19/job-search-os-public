@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "contract_id": "avito-production-handoff-v1",
+  "consumer_type": "ORCHESTRATED_PROCESS",
+  "mode": "PRODUCTION_HANDOFF_ACCEPTANCE_PROOF",
+  "source_id": "corp-avito",
+  "coverage_target_lineage_id": "avito-public-career-catalog",
+  "identity_basis": "PROVEN_CANONICAL_EXACT_URL",
+  "packet_schema_ref": "avito-production-delivery-packet-v1",
+  "record_projection_ref": "avito-candidate-handoff-packet-v1",
+  "allowed_record_fields": [
+    "record_id",
+    "source_id",
+    "vacancy_id",
+    "exact_url",
+    "visible_title",
+    "source_category",
+    "identity_state",
+    "qualification_state"
+  ],
+  "explicitly_excluded_observation_count": 0,
+  "minimization": {
+    "raw_html_forbidden": true,
+    "response_body_forbidden": true,
+    "auth_session_cookie_fields_forbidden": true,
+    "application_control_fields_forbidden": true,
+    "inferred_fit_or_ready_forbidden": true
+  },
+  "delivery_contract": {
+    "semantic_key_format": "source|lineage|generation|composite_sweep_id",
+    "exact_next_sequence_required": true,
+    "stale_or_gap_result": "HOLD"
+  },
+  "downstream_mutation_contract": {
+    "mutation_key_format": "source|lineage|generation|delivery_id|packet_digest",
+    "same_key_same_payload": "READBACK_REPLAY_NOOP",
+    "same_key_different_payload": "HOLD_CONFLICT",
+    "unknown_outcome_recovery": "EXACT_READBACK_SAME_MUTATION_KEY",
+    "new_key_after_unknown_outcome_forbidden": true
+  },
+  "consumer_contract": {
+    "watermark_genesis": 0,
+    "consume_pass_requires_readback": true,
+    "replay_noop_requires_original_consume_ref": true,
+    "replay_noop_changes_watermark": false,
+    "retire_no_mutation_requires_reconciliation": true
+  },
+  "acceptance_harness": {
+    "sink_type": "LOCAL_DISPOSABLE_MOCK_ONLY",
+    "proof_generation": 1,
+    "proof_delivery_sequence": 1,
+    "no_production_authority": true,
+    "no_external_writes": true
+  },
+  "failure_mode": "HOLD",
+  "invalidation_triggers": [
+    "packet_schema_change",
+    "record_projection_change",
+    "identity_contract_change",
+    "minimization_or_secret_policy_change",
+    "delivery_ordering_change",
+    "downstream_mutation_key_change",
+    "readback_or_replay_semantics_change",
+    "consumer_watermark_semantics_change"
+  ],
+  "repo_bindings": [
+    {
+      "ref": "research/process/JOBSYNC_CEO_COUNCIL_IMPLEMENTATION_PLAN_2026-09-17.md",
+      "blob_sha": "25781d672b72b16d7462cda20bb9f8bdd56815f6"
+    },
+    {
+      "ref": "research/process/JOBSYNC_AVITO_V3_GENESIS_READINESS_BR7_CORRECTION_2026-09-18.md",
+      "blob_sha": "340e6e8f9814d1c305291335cafdfb1d64ed245e"
+    },
+    {
+      "ref": "tools/jobsync_quality/fixtures/avito_candidate_handoff_contract.json",
+      "blob_sha": "aed209e6c966ec383abe6be0ca137f19e3a175cd"
+    },
+    {
+      "ref": "tools/jobsync_quality/fixtures/avito_br_candidate_basis_v3.json",
+      "blob_sha": "febba28d7b78ece3dfe03affade51f41d0f9efeb"
+    }
+  ],
+  "authority": {
+    "target_authority_generation": 0,
+    "coverage_authority": false,
+    "production_mutation_authority": false
+  },
+  "writes": {
+    "pipeline": false,
+    "application_log": false,
+    "source_sweep_log": false,
+    "employer_site": false,
+    "external_sink": false
+  },
+  "expected_contract_fingerprint": "c265a6eaaf656b4ec1062c1aa4ac42a3ac03ee266cc95cbdbcc008e4290e9453"
+}

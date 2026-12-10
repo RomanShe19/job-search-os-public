@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "pipeline_snapshot": "C:/Users/you/AppData/Local/JobSearchOS/hh_qualification/inputs/pipeline.csv",
+  "pipeline_refresh_source": "C:/Users/you/AppData/Local/JobSearchOS/hh_qualification/inputs/pipeline-source.csv",
+  "profile_fact_pack": "C:/Users/you/AppData/Local/JobSearchOS/hh_qualification/inputs/profile-fact-pack.json",
+  "semantic_adapter": [
+    "python",
+    "-m",
+    "hh_retrieval.qualification_codex_keyed"
+  ],
+  "jit_limit": 20,
+  "pipeline_snapshot_max_age_hours": 24,
+  "semantic_timeout_seconds": 120,
+  "semantic_workers": 6
+}

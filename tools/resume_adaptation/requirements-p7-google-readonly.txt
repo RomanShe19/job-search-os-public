@@ -1,0 +1,4 @@
+# Optional dependencies for the isolated P7 existing-ADC read-only probe only.
+# No Google login, token creation, or production writes performed by these packages.
+google-auth>=2.36,<3
+requests>=2.31,<3

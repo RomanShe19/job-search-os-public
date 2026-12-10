@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "apply_version": 1,
+  "source_id": "corp-avito",
+  "coverage_target_lineage_id": "avito-public-career-catalog",
+  "target_authority_generation": 1,
+  "delivery_id": "delivery-g1-b52365b66fed3ffd",
+  "delivery_sequence": 1,
+  "delivery_event_ref": "tools/jobsync_quality/.runtime/avito_br/accepted_generations/corp-avito/avito-public-career-catalog/1/deliveries/events/delivery-g1-b52365b66fed3ffd.json",
+  "delivery_event_digest": "45db08b9ec87786e982956201ab8f5922e84ff9539e4ef454e05a5505f4cadb4",
+  "delivery_packet_ref": "tools/jobsync_quality/.runtime/avito_br/accepted_generations/corp-avito/avito-public-career-catalog/1/deliveries/packets/delivery-g1-b52365b66fed3ffd.packet.json",
+  "delivery_packet_digest": "bd38e7b04eae8bf9b4d10d17499f8042ade000dd1394cab6c8a4a0ea62a2eaf0",
+  "handoff_manifest_ref": "tools/jobsync_quality/.runtime/avito_br/accepted_generations/corp-avito/avito-public-career-catalog/1/deliveries/manifests/delivery-g1-b52365b66fed3ffd.manifest.json",
+  "handoff_manifest_digest": "61409d089f051614fa651ff3e46ee58af155ee5e19e0d9a26abef9750c615dae",
+  "delivery_apply_receipt_ref": "tools/jobsync_quality/.runtime/avito_br/cv-avito-public-career-catalog-20260918-v3/generation1_delivery_apply_v1/delivery_apply_receipt.json",
+  "delivery_apply_receipt_digest": "d5eb02e26a285aa8cd5d00b9c79dc8963b294896be2211012946dc21ec132a06",
+  "delivery_acceptance_ref": "research/process/JOBSYNC_AVITO_V3_GENERATION1_DELIVERY_ACCEPTANCE_2026-09-18.md",
+  "expected_observation_count": 133,
+  "consumer_watermark_before": 0,
+  "consumer_watermark_after": 1,
+  "downstream_owner_id": "jobsync-normalization-intake-v1",
+  "downstream_owner_scope": "HANDOFF_INTAKE_ONLY",
+  "downstream_process_ref": "research/process/SOURCING_PROCESS_V2_1.md",
+  "downstream_mutation_key": "corp-avito|avito-public-career-catalog|1|delivery-g1-b52365b66fed3ffd|bd38e7b04eae8bf9b4d10d17499f8042ade000dd1394cab6c8a4a0ea62a2eaf0",
+  "downstream_mutation_id": "normalization-intake-g1-aaf7e2632afaac28",
+  "downstream_intake_ref": "tools/jobsync_quality/.runtime/avito_br/accepted_generations/corp-avito/avito-public-career-catalog/1/normalization_intake/mutations/normalization-intake-g1-aaf7e2632afaac28.json",
+  "consumer_event_id": "consume-pass-g1-32a926c5c7d95231",
+  "consumer_event_ref": "tools/jobsync_quality/.runtime/avito_br/accepted_generations/corp-avito/avito-public-career-catalog/1/consumer_events/consume-pass-g1-32a926c5c7d95231.json",
+  "apply_receipt_ref": "tools/jobsync_quality/.runtime/avito_br/cv-avito-public-career-catalog-20260918-v3/generation1_consumer_apply_v1/consumer_apply_receipt.json",
+  "passed_to_normalization_count": 133,
+  "duplicate_count": 0,
+  "hold_source_count": 0,
+  "hold_identity_or_dup_verify_count": 0,
+  "rejected_invalid_count": 0,
+  "unresolved_actionable_count": 0,
+  "automated_source_sweep_log_authority": false,
+  "external_write_count": 0,
+  "repo_bindings": [
+    {
+      "ref": "research/process/JOBSYNC_AVITO_V3_GENERATION1_DELIVERY_ACCEPTANCE_2026-09-18.md",
+      "blob_sha": "4c83c50637770b2728176c5d576019c4e49bc57b"
+    },
+    {
+      "ref": "tools/jobsync_quality/fixtures/avito_v3_generation1_delivery_apply_anchor_v1.json",
+      "blob_sha": "bced6579e78d48afc41f271e37479766616f61bb"
+    },
+    {
+      "ref": "tools/jobsync_quality/jobsync_quality/avito_generation_delivery_apply.py",
+      "blob_sha": "b6a65820c75ec8fb63fc3accd819ec3b7a5796a1"
+    },
+    {
+      "ref": "tools/jobsync_quality/fixtures/avito_production_handoff_contract_v1.json",
+      "blob_sha": "40c36eecb15d100b9f16870bfd86d65c0083c43f"
+    },
+    {
+      "ref": "research/process/SOURCING_PROCESS_V2_1.md",
+      "blob_sha": "409b7890851e1ed66b998d1b48b883bf0bced31b"
+    },
+    {
+      "ref": "research/process/JOBSYNC_CEO_COUNCIL_IMPLEMENTATION_PLAN_2026-09-17.md",
+      "blob_sha": "25781d672b72b16d7462cda20bb9f8bdd56815f6"
+    },
+    {
+      "ref": "tools/jobsync_quality/jobsync_quality/avito_generation_consumer_apply.py",
+      "blob_sha": "d32155f7d949b8e5ff5e23a52dfa21f8f2a89b7b"
+    }
+  ]
+}

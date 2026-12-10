@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "apply_version": 1,
+  "source_id": "corp-avito",
+  "coverage_target_lineage_id": "avito-public-career-catalog",
+  "candidate_validation_id": "cv-avito-public-career-catalog-20260918-v3",
+  "authority_mode": "ACCEPTED_GENERATION",
+  "target_authority_generation": 1,
+  "readiness_acceptance_ref": "research/process/JOBSYNC_AVITO_V3_GENERATION1_SWEEP_START_READINESS_ACCEPTANCE_2026-09-18.md",
+  "readiness_acceptance_blob_sha": "a6cf39f2442d79e8555be2b2b683973cae7665e8",
+  "readiness_anchor_ref": "tools/jobsync_quality/fixtures/avito_v3_generation1_sweep_start_readiness_anchor_v1.json",
+  "readiness_anchor_blob_sha": "110c63146475dd3768ee638f8b0ff086a84149a1",
+  "readiness_module_ref": "tools/jobsync_quality/jobsync_quality/avito_generation_sweep_start_readiness.py",
+  "readiness_module_blob_sha": "8b6804b42ae568eb093796e3fc71ae2714b568bc",
+  "accepted_readiness_tested_head": "19a6d9763200c47e8d624618f545094680f26c1e",
+  "accepted_readiness_state": "PASS_GENERATION_SWEEP_START_READINESS",
+  "accepted_sweep_start_status": "READY_NOT_STARTED",
+  "accepted_readiness_proposed_composite_digest": "4625c8d8f4d4d63dc73272c1a03c3cb54871d65d81518a65b5dfdb524a77453c",
+  "accepted_readiness_fresh_trust_digest": "2142855af046ec1fcc5b32bd36ba7e3ad4299aab199be413d1f71c6892aa4f9d",
+  "accepted_readiness_evaluated_at": "2026-09-18T14:40:18.229419Z",
+  "composite_sweep_semantic_key": "corp-avito|avito-public-career-catalog|1|target-accept-g1-a0700a54160d656e|sweep-1",
+  "composite_sweep_id": "composite-sweep-g1-468543a3e4c53e94",
+  "composite_sweep_sequence": 1,
+  "previous_composite_sweep_id_or_NONE": null,
+  "target_accept_event_id": "target-accept-g1-a0700a54160d656e",
+  "target_accept_event_digest": "b279097ef491b513faa9f20c616f586c0f25144e1e947705492d52067f1395a1",
+  "accepted_target_digest": "eb14714831fda9c8e2323913e5d61750bdb68f216a086220e3aef1de5016d805",
+  "execution_plan_digest": "2c03f57025a2294aaad9c14f7abfcbca3e742d8c315bda9feec8af057c6e0425",
+  "initial_baseline_ref": "tools/jobsync_quality/.runtime/avito_br/cv-avito-public-career-catalog-20260918-v3/handoff_baseline_seed/candidate_baseline.json",
+  "initial_baseline_digest": "c4fa29808f5815273b833ed6e04f194ad2d8c5243743a4dbdce1df8a2501477d",
+  "production_handoff_acceptance_owner_ref": "research/process/JOBSYNC_AVITO_V3_PRODUCTION_HANDOFF_ACCEPTANCE_2026-09-18.md",
+  "production_handoff_contract_fingerprint": "c265a6eaaf656b4ec1062c1aa4ac42a3ac03ee266cc95cbdbcc008e4290e9453",
+  "lineage_mutation_fence_epoch": 0,
+  "expected_source_global_head_event_id_or_NONE": null,
+  "expected_target_transition_head_event_id": "target-accept-g1-a0700a54160d656e",
+  "expected_cutover_head_event_id_or_NONE": null,
+  "generation_runtime_namespace": "accepted_generations/corp-avito/avito-public-career-catalog/1",
+  "composite_start_namespace": "accepted_generations/corp-avito/avito-public-career-catalog/1/composite_sweeps/starts",
+  "composite_start_event_ref": "tools/jobsync_quality/.runtime/avito_br/accepted_generations/corp-avito/avito-public-career-catalog/1/composite_sweeps/starts/composite-sweep-g1-468543a3e4c53e94.json",
+  "apply_receipt_ref": "tools/jobsync_quality/.runtime/avito_br/cv-avito-public-career-catalog-20260918-v3/generation1_composite_start_apply_v1/composite_start_apply_receipt.json",
+  "serialization_contract": "SOURCE_AUTHORITY_FILE_LOCK_V1",
+  "expected_network_request_count_at_start": 0,
+  "expected_production_delivery_mutation_count": 0,
+  "expected_consumer_mutation_count": 0,
+  "expected_source_sweep_log_mutation_count": 0,
+  "expected_external_write_count": 0,
+  "repo_bindings": [
+    {
+      "ref": "research/process/JOBSYNC_AVITO_V3_GENERATION1_SWEEP_START_READINESS_ACCEPTANCE_2026-09-18.md",
+      "blob_sha": "a6cf39f2442d79e8555be2b2b683973cae7665e8"
+    },
+    {
+      "ref": "research/process/JOBSYNC_CEO_COUNCIL_IMPLEMENTATION_PLAN_2026-09-17.md",
+      "blob_sha": "25781d672b72b16d7462cda20bb9f8bdd56815f6"
+    },
+    {
+      "ref": "tools/jobsync_quality/fixtures/avito_v3_generation1_sweep_start_readiness_anchor_v1.json",
+      "blob_sha": "110c63146475dd3768ee638f8b0ff086a84149a1"
+    },
+    {
+      "ref": "tools/jobsync_quality/jobsync_quality/avito_generation_sweep_start_readiness.py",
+      "blob_sha": "8b6804b42ae568eb093796e3fc71ae2714b568bc"
+    },
+    {
+      "ref": "tools/jobsync_quality/fixtures/avito_v3_generation1_trust_anchor_v1.json",
+      "blob_sha": "1c45a6e5929fa221b2cd6daf9e2fb216271e17ea"
+    },
+    {
+      "ref": "tools/jobsync_quality/fixtures/avito_br_candidate_basis_v3.json",
+      "blob_sha": "febba28d7b78ece3dfe03affade51f41d0f9efeb"
+    },
+    {
+      "ref": "tools/jobsync_quality/fixtures/avito_candidate_refresh_intent.json",
+      "blob_sha": "a91eb00be278e5de6c8c85a61a6aeaa178978cd2"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "plan_revision": "phase9-v2",
+  "phase8_scope_revision": "phase8-v1",
+  "phase8_manifest_fingerprint": "sha256:5c6aa1f1496924988ffb5dda89e5d6b8a3f226821c167541be0654c73cff58ca",
+  "materialization": {
+    "observed_on": "2026-08-22",
+    "evidence_revision": "hh-current-surface-20260822-v1",
+    "web_path": "/search/vacancy",
+    "order_by": "publication_time",
+    "search_period_days": 30,
+    "items_on_page": 50,
+    "no_magic": true,
+    "geography": {
+      "moscow_accepted_formats": {
+        "area_id": "1",
+        "work_formats": ["ON_SITE", "HYBRID", "REMOTE"]
+      },
+      "russia_remote": {
+        "area_id": "113",
+        "work_formats": ["REMOTE"]
+      }
+    },
+    "control_professional_roles": {
+      "project_management": ["107"]
+    }
+  },
+  "representative": {
+    "precision_lane_ids": [
+      "it-project-manager",
+      "delivery-manager",
+      "ru-implementation"
+    ],
+    "control_professional_scope": ["project_management"],
+    "max_page": 3,
+    "minimum_unique_ids": 200,
+    "minimum_completed_partitions": 1
+  }
+}

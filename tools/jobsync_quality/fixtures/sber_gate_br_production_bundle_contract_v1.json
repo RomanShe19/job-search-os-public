@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "contract_id": "sber-gate-br-production-bundle-v1",
+  "digest_contract_id": "rfc8785-jcs-sha256-v1",
+  "source_id": "corp-sber",
+  "coverage_target_lineage_id": "sber-public-career-catalog",
+  "candidate_validation_id": "cv-sber-public-career-catalog-20260919-v1",
+  "root_url": "https://developers.sber.ru/kak-v-sbere/vacancies",
+  "target": {
+    "coverage_target_schema_version": 1,
+    "coverage_target_lineage_id": "sber-public-career-catalog",
+    "source_id": "corp-sber",
+    "employer_scope": "Sber official developers career catalog",
+    "role_and_responsibility_families": [
+      "FULL_OFFICIAL_CATALOG_TO_NORMALIZATION"
+    ],
+    "geography_and_work_format_scope": "SOURCE_DECLARED_ALL",
+    "explicit_exclusions_with_rationale": [],
+    "recency_or_standing_scope": "CURRENT_OFFICIAL_CATALOG",
+    "material_dimensions": [
+      "exact_url",
+      "visible_title"
+    ]
+  },
+  "execution_plan": {
+    "execution_plan_schema_version": 1,
+    "method": "GET",
+    "required_routes": [
+      "https://developers.sber.ru/kak-v-sbere/vacancies"
+    ],
+    "allowed_hosts": [
+      "developers.sber.ru"
+    ],
+    "requires_credentials": false,
+    "requires_session": false,
+    "max_requests_per_window": 1,
+    "timeout_seconds": 20,
+    "max_retries": 0,
+    "max_redirects": 0,
+    "max_response_bytes": 3000000,
+    "allowed_content_types": [
+      "text/html"
+    ],
+    "independent_reconciliation": "PRIMARY_HTMLPARSER_EXACT_URL_SET_VS_REGEX_EXACT_URL_SET_VS_SOURCE_DECLARED_TOTAL",
+    "raw_response_retention": "NONE_AFTER_MINIMIZED_RECEIPT"
+  },
+  "observation_contract": {
+    "schema_ref": "sber-observation-v1",
+    "required_fields": [
+      "record_id",
+      "source_id",
+      "vacancy_id",
+      "exact_url",
+      "visible_title",
+      "source_category",
+      "identity_state",
+      "qualification_state",
+      "material_projection_digest"
+    ]
+  },
+  "identity_contract": {
+    "schema_ref": "sber-exact-url-identity-v1",
+    "precedence": "PROVEN_CANONICAL_EXACT_URL",
+    "same_title_is_never_identity": true
+  },
+  "change_detection_contract": {
+    "schema_ref": "sber-material-projection-v1",
+    "material_fields": [
+      "exact_url",
+      "visible_title"
+    ],
+    "not_observed_is_disappeared": false
+  },
+  "handoff_contract": {
+    "schema_ref": "sber-normalization-handoff-v1",
+    "consumer_type": "CODED",
+    "downstream_owner_id": "jobsync-normalization-intake-v1",
+    "packet_fields": [
+      "record_id",
+      "source_id",
+      "vacancy_id",
+      "exact_url",
+      "visible_title",
+      "source_category",
+      "identity_state",
+      "qualification_state"
+    ],
+    "explicitly_excluded_observation_count": 0,
+    "downstream_mutation_key_contract": "source|lineage|generation|delivery_id|packet_digest",
+    "exact_readback_required": true
+  },
+  "shadow_policy": {
+    "policy_id": "sber-shadow-v1",
+    "required_windows": 2,
+    "minimum_separation_seconds": 300,
+    "each_window_requires_full_reconciliation": true,
+    "policy_must_predate_counted_windows": true
+  },
+  "revalidation_policy": {
+    "policy_id": "sber-revalidation-v1",
+    "ttl_seconds": 43200,
+    "max_successful_production_sweeps": 1,
+    "latest_attempt_supersedes_prior": true,
+    "independent_exact_set_reconciliation_required": true
+  },
+  "accepted_pilot_evidence": {
+    "accepted_exact_head": "cec0b420c58e3a7f3b46a074dea6776768d72726",
+    "run_id": "SBER-20260919T164130Z-27f30012",
+    "candidate_packet_sha256": "6d70465f6d1d21774d600851363c40e7227b70e028d7d10a2d51cdf571794ece",
+    "terminal_receipt_sha256": "f52de285e4610e48286a937b9f0eb342e9af9d3b624bca6dea5d3d3ffa3f9253",
+    "verdict": "PILOT_PASS_CANDIDATE_FOR_PRODUCTION",
+    "value_verdict": "PASS_MEASURABLE_COVERAGE_SIGNAL",
+    "declared_total": 56,
+    "vacancy_count": 56
+  },
+  "authority": {
+    "base_target_authority_generation": 0,
+    "genesis_fence_epoch": 0,
+    "source_sweep_log_mutation_authority": false,
+    "pipeline_mutation_authority": false,
+    "application_log_mutation_authority": false,
+    "employer_site_write_authority": false,
+    "external_write_authority": false
+  },
+  "repo_bindings": [
+    {
+      "ref": "research/SOURCE_REGISTRY.md",
+      "blob_sha": "c4805d4a160229dc14c5556033bbeeb726c6e2cb"
+    },
+    {
+      "ref": "research/process/JOBSYNC_CEO_COUNCIL_IMPLEMENTATION_PLAN_2026-09-17.md",
+      "blob_sha": "25781d672b72b16d7462cda20bb9f8bdd56815f6"
+    },
+    {
+      "ref": "research/process/JOBSYNC_ACCELERATED_EXECUTION_DECISION_2026-09-19.md",
+      "blob_sha": "c343f8059e0e23122f83d3ff64ab7d6a4b1fee31"
+    },
+    {
+      "ref": "research/process/JOBSYNC_ACCELERATED_WAVE_AVITO_SBER_YANDEX_ACCEPTANCE_2026-09-19.md",
+      "blob_sha": "972800c656ea321de59bc715ce93b9cbb9a1f896"
+    },
+    {
+      "ref": "tools/jobsync_quality/jobsync_quality/sber_pilot.py",
+      "blob_sha": "2e9e8f62eea5aab33f8ad79f74c57036fd8b98a6"
+    },
+    {
+      "ref": "tools/jobsync_quality/jobsync_quality/sber_candidate_bundle.py",
+      "blob_sha": "99e08921b707762eb2603fb8f7b10ed5f5ca14b0"
+    },
+    {
+      "ref": "tools/jobsync_quality/jobsync_quality/sber_generation_bundle.py",
+      "blob_sha": "6ddc4f4538723c4ceb368f0a57c34d37a1c3a8c5"
+    },
+    {
+      "ref": "tools/jobsync_quality/jobsync_quality/sber_production_wave.py",
+      "blob_sha": "2cf2c26fe0890b4bac97a23d66f41e4bf32b9cd5"
+    }
+  ]
+}

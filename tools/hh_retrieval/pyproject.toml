@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hh-retrieval-adapter"
+version = "0.1.0"
+description = "Local-only HeadHunter retrieval adapter for Job Search OS"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+hh-session-validate = "hh_retrieval.phase1:main"
+hh-page-sanitize = "hh_retrieval.phase2:main"
+hh-transport-a-smoke = "hh_retrieval.phase3:main"
+hh-phase8-scope = "hh_retrieval.phase8:main"
+hh-phase9-corpus = "hh_retrieval.phase9_cli:main"
+hh-phase10-ground-truth = "hh_retrieval.phase10:main"
+hh-phase11-control-audit = "hh_retrieval.phase11:main"
+hh-phase11-miss-attribution = "hh_retrieval.phase11_miss_attribution:main"
+hh-phase11-remediate = "hh_retrieval.phase11_remediation:main"
+hh-phase11-remediate-v2 = "hh_retrieval.phase11_remediation_v2:main"
+hh-phase11-manual-remediate = "hh_retrieval.phase11_manual_remediation:main"
+hh-phase11-manual-remediate-v2 = "hh_retrieval.phase11_manual_remediation_v2:main"
+hh-phase11-manual-remediate-v3 = "hh_retrieval.phase11_manual_remediation_v3:main"
+hh-phase14-sourcing-handoff = "hh_retrieval.phase14:main"
+hh-phase15-session-seal = "hh_retrieval.phase15_secret:main"
+hh-phase15-bootstrap = "hh_retrieval.phase15_bootstrap:main"
+hh-phase15-live-verify = "hh_retrieval.phase15:main"
+hh-phase15-browser-spike = "hh_retrieval.phase15_browser_spike:main"
+hh-phase18-incremental = "hh_retrieval.phase18:main"
+hh-phase19-reconcile = "hh_retrieval.phase19:main"
+hh-job-search = "hh_retrieval.operator_cli:main"
+
+[project.optional-dependencies]
+browser-spike = [
+  "websocket-client>=1.8,<2",
+]
+dev = [
+  "pytest>=8,<9",
+  "ruff>=0.8,<1",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+# Keep lint semantics stable across Ruff releases; Ruff 0.16 expanded its default set.
+select = ["E4", "E7", "E9", "F"]

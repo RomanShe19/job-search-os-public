@@ -1,0 +1,5 @@
+# Local Setka authenticated capture / diagnostic artifacts
+/setka curl.txt
+/setka search.html
+/setka*.har
+/tools/setka_retrieval/config/*.local.json

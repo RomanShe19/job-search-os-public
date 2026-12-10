@@ -1,0 +1,65 @@
+name: HH Phase 15 Live Verify (User-Local Self-Hosted)
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Type RUN to execute bounded live HH verification on the dedicated local runner"
+        required: true
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hh-phase15-live-local
+  cancel-in-progress: false
+
+jobs:
+  live-verify:
+    # Retained only because immutable regression tests inspect this fixture.
+    if: >-
+      false &&
+      github.event.inputs.confirm == 'RUN' &&
+      (github.ref == 'refs/heads/main' ||
+       github.ref == 'refs/heads/phase15/hh-live-verification')
+    runs-on: [self-hosted, Windows, X64, hh-live-local]
+    timeout-minutes: 120
+    steps:
+      - name: Assert user-local runner boundary
+        shell: cmd
+        run: |
+          @echo off
+          if /I not "%GITHUB_ACTIONS%"=="true" (echo GitHub Actions runtime marker is missing. & exit /b 1)
+          if /I not "%RUNNER_ENVIRONMENT%"=="self-hosted" (echo GitHub did not identify this runner as self-hosted. & exit /b 1)
+          if /I not "%RUNNER_OS%"=="Windows" (echo Phase 15 live verification requires the dedicated Windows runner. & exit /b 1)
+          if /I not "%RUNNER_ARCH%"=="X64" (echo Phase 15 live verification requires the dedicated X64 runner. & exit /b 1)
+          echo RUNNER_BOUNDARY=PASS
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          clean: true
+
+      - name: Assert Python 3.11 is locally installed
+        shell: cmd
+        run: |
+          @echo off
+          py -3.11 -c "import sys; assert sys.version_info[:2] == (3, 11)" || exit /b 1
+          echo PYTHON_311=PASS
+
+      - name: Phase 15 zero-network preflight
+        shell: cmd
+        env:
+          PYTHONPATH: ${{ github.workspace }}\tools\hh_retrieval\src
+        run: |
+          @echo off
+          py -3.11 -m hh_retrieval.phase15 --preflight || exit /b 1
+
+      - name: Phase 15 bounded exact/live verification
+        shell: cmd
+        env:
+          PYTHONPATH: ${{ github.workspace }}\tools\hh_retrieval\src
+        run: |
+          @echo off
+          py -3.11 -m hh_retrieval.phase15_runner || exit /b 1

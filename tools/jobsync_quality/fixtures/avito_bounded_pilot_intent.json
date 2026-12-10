@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "pilot_id": "AVITO-B2-CATEGORY-CATALOG-20260918-V1",
+  "purpose": "Bounded read-only enumeration and exact accounting of the current official Avito vacancy catalog through observed category GET routes",
+  "source_name": "Avito",
+  "source_registry_blob_sha": "7b25ef87c5314fbb533869c768cbb276acd4d40a",
+  "source_registry_entry_ref": "research/SOURCE_REGISTRY.md@7b25ef87c5314fbb533869c768cbb276acd4d40a#Tier1:Avito",
+  "value": {
+    "value_unit_ref": "one source-specific Avito sweep sufficient for current discovery and exact vacancy handoff to downstream normalization",
+    "baseline_ref": "research/process/JOBSYNC_AVITO_ROUTE_AND_ZERO_TOUCH_BASELINE_2026-09-18.md",
+    "baseline_blob_sha": "65c76300964052840933f10eb9c430a1ac35a71a",
+    "required_full_user_source_sweep_count": 0,
+    "measured_user_active_minutes": null,
+    "expected_root_total": 134,
+    "expected_category_count": 19,
+    "hypothesis": "Observed public category GET routes can enumerate and reconcile the full current Avito catalog without a mandatory user full-source sweep",
+    "production_value_threshold_ref": "research/process/JOBSYNC_ZERO_TOUCH_PILOT_VALUE_AMENDMENT_2026-09-18.md#5"
+  },
+  "scope": {
+    "description": "GET the official Avito vacancy root and exactly 19 observed category pages; enumerate exact /vacancies/<direction>/<numeric-id>/ links; do not fetch vacancy detail pages",
+    "stop_condition": "Stop after root plus the declared 19 category GETs and one local accounting pass; fail closed on any unexplained count, route, HTTP, challenge, or parser-integrity mismatch"
+  },
+  "route_smoke": {
+    "state": "PROVEN_PUBLIC",
+    "url": "https://career.avito.com/vacancies/",
+    "checked_at": "2026-09-18T07:20:00Z",
+    "official_source": true
+  },
+  "categories": [
+    {"name": "Продажи", "count": 40, "url": "https://career.avito.com/vacancies/prodazhi/"},
+    {"name": "Data Science", "count": 15, "url": "https://career.avito.com/vacancies/data-science/"},
+    {"name": "Аналитика данных", "count": 13, "url": "https://career.avito.com/vacancies/analitika-dannykh/"},
+    {"name": "Маркетинг", "count": 13, "url": "https://career.avito.com/vacancies/marketing/"},
+    {"name": "Управление продуктом", "count": 12, "url": "https://career.avito.com/vacancies/upravlenie-produktom/"},
+    {"name": "Разработка", "count": 8, "url": "https://career.avito.com/vacancies/razrabotka/"},
+    {"name": "HR", "count": 5, "url": "https://career.avito.com/vacancies/hr/"},
+    {"name": "Развитие бизнеса", "count": 5, "url": "https://career.avito.com/vacancies/razvitie-biznesa/"},
+    {"name": "Финансы, закупки и аудит", "count": 5, "url": "https://career.avito.com/vacancies/finansy-zakupki-i-audit/"},
+    {"name": "Клиентский сервис", "count": 3, "url": "https://career.avito.com/vacancies/klientskiy-servis/"},
+    {"name": "Логистика", "count": 3, "url": "https://career.avito.com/vacancies/logistika/"},
+    {"name": "Техподдержка", "count": 3, "url": "https://career.avito.com/vacancies/tekhpodderzhka/"},
+    {"name": "PR", "count": 2, "url": "https://career.avito.com/vacancies/pr/"},
+    {"name": "Стратегия и M&A", "count": 2, "url": "https://career.avito.com/vacancies/strategiya-i-m-a/"},
+    {"name": "UX-редакция", "count": 1, "url": "https://career.avito.com/vacancies/ux-redaktsiya/"},
+    {"name": "Административная работа", "count": 1, "url": "https://career.avito.com/vacancies/administrativnaya-rabota/"},
+    {"name": "Дизайн", "count": 1, "url": "https://career.avito.com/vacancies/dizayn/"},
+    {"name": "Информационная безопасность", "count": 1, "url": "https://career.avito.com/vacancies/informatsionnaya-bezopasnost/"},
+    {"name": "Юриспруденция и GR", "count": 1, "url": "https://career.avito.com/vacancies/yurisprudentsiya-i-gr/"}
+  ],
+  "network": {
+    "method": "GET",
+    "allowed_hosts": ["career.avito.com"],
+    "max_requests": 20,
+    "max_traversal_steps": 20,
+    "timeout_seconds": 20,
+    "max_retries": 0,
+    "max_redirects": 0,
+    "max_response_bytes": 3000000,
+    "allowed_content_types": ["text/html"]
+  },
+  "authority": {
+    "public_source_basis": "Current official Avito root plus 19 exact category routes observed on 2026-09-18",
+    "requires_credentials": false,
+    "requires_session": false
+  },
+  "retention": {
+    "commit_raw_full_site": false,
+    "commit_authenticated_content": false,
+    "local_retention_hours": 0
+  },
+  "writes": {
+    "pipeline": false,
+    "application_log": false,
+    "source_sweep_log": false,
+    "employer_site": false
+  },
+  "prohibited_features": {
+    "captcha_solving": false,
+    "proxy_rotation": false,
+    "stealth_escalation": false,
+    "webdriver_cdp": false,
+    "fingerprint_spoofing": false
+  }
+}

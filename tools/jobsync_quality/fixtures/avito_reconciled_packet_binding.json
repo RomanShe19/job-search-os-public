@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "pilot_run_id": "AVITO-20260918T095803Z-212f54b9",
+  "reconciliation_id": "AVITO-RECON-20260918T095830Z-6e373269",
+  "candidate_packet_sha256": "78050a5deb66b276ddf3aa22622c099988015e346bcdfd9bf90991654d0a0ff9",
+  "reconciliation_receipt_sha256": "c8d61128b12e1ca0bcb1ad292e51ffa02a0d1155edb21668106c5df1abacaedd",
+  "expected_root_total": 135,
+  "expected_category_count": 19,
+  "expected_exact_url_count": 135,
+  "expected_exact_id_count": 135,
+  "expected_missing_count": 0,
+  "expected_extra_count": 0,
+  "expected_external_write_count": 0
+}

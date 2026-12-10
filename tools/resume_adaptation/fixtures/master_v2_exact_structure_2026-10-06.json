@@ -1,0 +1,466 @@
+{
+  "schema_version": 1,
+  "authority": {
+    "document_id": "EXAMPLE_MASTER_DOCUMENT_ID",
+    "revision_id": "ANLCKQn8ODahgixKLsSn8HlBGNr_AWBhkGXeWU9CgmjRLH4NQecNTZ8wpA8-bClRvhGvMMMpChrQ25kL0XfT_hntiu-iMSFl5JyLunx48Zk",
+    "content_hash": "sha256:642547badc468d724b436c17828ee59f5f0802809c4cb9c77796ae8fa434b05d",
+    "tab_id": "t.0"
+  },
+  "reconstruction": {
+    "source": "Google Drive get_document_text semantic cross-check 2026-10-06",
+    "observed_provider_revision": "AHj4eMRppEuUPTHiZ63X_wAZJ6XzLsSb7jvAxnaPx-VCwJdZp5PRydIcO0nUhRIt_6pcG_1YzRm0dqeh_BjCKg8IQI-Dk7Y-8-UhVnLzcBg",
+    "rule": "connector paragraph endIndex + 1 reconstructs exact Google Docs paragraph endIndex per accepted #107 V2 correction; repository test must prove exact authority hash"
+  },
+  "paragraphs": [
+    {
+      "text": "Иван Петров",
+      "startIndex": 5,
+      "endIndex": 19,
+      "tabId": "t.0"
+    },
+    {
+      "text": "Delivery Manager",
+      "startIndex": 19,
+      "endIndex": 36,
+      "tabId": "t.0"
+    },
+    {
+      "text": "+7 (900) 000-00-00 — предпочитаемый способ связи • WhatsApp, Telegram",
+      "startIndex": 36,
+      "endIndex": 104,
+      "tabId": "t.0"
+    },
+    {
+      "text": "candidate@example.com",
+      "startIndex": 104,
+      "endIndex": 124,
+      "tabId": "t.0"
+    },
+    {
+      "text": "ПРОФЕССИОНАЛЬНЫЙ ПРОФИЛЬ",
+      "startIndex": 128,
+      "endIndex": 153,
+      "tabId": "t.0"
+    },
+    {
+      "text": "Delivery Manager с 4+ годами опыта в B2B IT-проектах. Специализируюсь на клиентских внедрениях, интеграциях, запуске и масштабировании технологических сервисов для retail и HoReCa. Управляю полным циклом запуска: от сбора требований и постановки задач до интеграционного тестирования и go-live. Координирую работу клиентов, разработчиков и партнёров, контролирую сроки, риски, зависимости и ожидания стейкхолдеров.",
+      "startIndex": 153,
+      "endIndex": 568,
+      "tabId": "t.0"
+    },
+    {
+      "text": "Проактивно выявляю блокеры, структурирую неопределённые задачи и поддерживаю прозрачную коммуникацию между бизнесом и техническими командами. Быстро погружаюсь в продукт, нахожу практичные решения и довожу внедрения до результата. Последние 2 года активно изучаю искусственный интеллект и разработку, что значительно увеличило мои технические навыки и экспертизу",
+      "startIndex": 568,
+      "endIndex": 932,
+      "tabId": "t.0"
+    },
+    {
+      "text": "(Портфолио и код: github.com/RomanShe19).",
+      "startIndex": 932,
+      "endIndex": 974,
+      "tabId": "t.0"
+    },
+    {
+      "text": "КЛЮЧЕВЫЕ НАВЫКИ",
+      "startIndex": 974,
+      "endIndex": 990,
+      "tabId": "t.0"
+    },
+    {
+      "text": "Delivery и управление проектами: Delivery Management, внедрение IT-решений, управление сроками, рисками и зависимостями.",
+      "startIndex": 990,
+      "endIndex": 1111,
+      "tabId": "t.0"
+    },
+    {
+      "text": "Внедрение и взаимодействие: сбор и анализ требований, постановка задач команде разработки, go-live, Stakeholder Management, клиентский onboarding.",
+      "startIndex": 1111,
+      "endIndex": 1258,
+      "tabId": "t.0"
+    },
+    {
+      "text": "Методологии и инструменты: Kanban, Bitrix24, Jira, YouTrack.",
+      "startIndex": 1258,
+      "endIndex": 1319,
+      "tabId": "t.0"
+    },
+    {
+      "text": "Техническая грамотность: REST API, SQL, принципы системных интеграций, PostgreSQL, Docker.",
+      "startIndex": 1319,
+      "endIndex": 1410,
+      "tabId": "t.0"
+    },
+    {
+      "text": "Практические проекты: Python, Telegram-боты, aiogram, Telethon, RAG, AI-ассистенты.",
+      "startIndex": 1410,
+      "endIndex": 1494,
+      "tabId": "t.0"
+    },
+    {
+      "text": "Интеграции: Mindbox, iiko, R-Keeper, POS-системы, платёжные шлюзы.",
+      "startIndex": 1494,
+      "endIndex": 1562,
+      "tabId": "t.0"
+    },
+    {
+      "text": "ОПЫТ РАБОТЫ — 12 ЛЕТ 7 МЕСЯЦЕВ",
+      "startIndex": 1562,
+      "endIndex": 1593,
+      "tabId": "t.0"
+    },
+    {
+      "text": "Октябрь 2025 — настоящее время",
+      "startIndex": 1596,
+      "endIndex": 1627,
+      "tabId": "t.0"
+    },
+    {
+      "text": "11 месяцев",
+      "startIndex": 1627,
+      "endIndex": 1638,
+      "tabId": "t.0"
+    },
+    {
+      "text": "OSMI Cards",
+      "startIndex": 1639,
+      "endIndex": 1650,
+      "tabId": "t.0"
+    },
+    {
+      "text": "Москва, osmicards.com/",
+      "startIndex": 1650,
+      "endIndex": 1673,
+      "tabId": "t.0"
+    },
+    {
+      "text": "Менеджер проектов / Delivery Manager",
+      "startIndex": 1673,
+      "endIndex": 1710,
+      "tabId": "t.0"
+    },
+    {
+      "text": "Управляю B2B-проектами по внедрению продуктов компании (CRM систем, электронных карт лояльности). Выстраиваю взаимодействие между клиентами и IT-командой, контролирую сроки, объём работ, выполнение договорных обязательств и соответствие результата ожиданиям заказчика.",
+      "startIndex": 1710,
+      "endIndex": 1979,
+      "tabId": "t.0"
+    },
+    {
+      "text": "Результаты:",
+      "startIndex": 1979,
+      "endIndex": 1991,
+      "tabId": "t.0"
+    },
+    {
+      "text": "• Запустил 20+ проектов для B2B-клиентов по внедрению готовых продуктов и интеграций, а также их адаптации под задачи бизнеса.",
+      "startIndex": 1991,
+      "endIndex": 2118,
+      "tabId": "t.0"
+    },
+    {
+      "text": "• Обеспечил один из лучших показателей скорости клиентских запусков в департаменте благодаря проактивному управлению задачами и оперативной коммуникации.",
+      "startIndex": 2118,
+      "endIndex": 2272,
+      "tabId": "t.0"
+    },
+    {
+      "text": "• Увеличил повторные покупки на 10% и средний чек на 25%, предлагая клиентам дополнительные сценарии использования и персонализацию продукта под задачи бизнеса.",
+      "startIndex": 2272,
+      "endIndex": 2433,
+      "tabId": "t.0"
+    },
+    {
+      "text": "• Снизил отток клиентов с 3,5% до 2% за счёт системного управления ожиданиями и решения проблемных ситуаций.",
+      "startIndex": 2433,
+      "endIndex": 2542,
+      "tabId": "t.0"
+    },
+    {
+      "text": "Июль 2022 — Сентябрь 2025",
+      "startIndex": 2547,
+      "endIndex": 2573,
+      "tabId": "t.0"
+    },
+    {
+      "text": "3 года 3 месяца",
+      "startIndex": 2573,
+      "endIndex": 2589,
+      "tabId": "t.0"
+    },
+    {
+      "text": "Tapper",
+      "startIndex": 2590,
+      "endIndex": 2597,
+      "tabId": "t.0"
+    },
+    {
+      "text": "Москва, tapper.ru/",
+      "startIndex": 2597,
+      "endIndex": 2616,
+      "tabId": "t.0"
+    },
+    {
+      "text": "Проектный менеджер",
+      "startIndex": 2616,
+      "endIndex": 2635,
+      "tabId": "t.0"
+    },
+    {
+      "text": "Управлял проектами по внедрению, запуску и масштабированию сервиса QR-оплаты в ресторанах. Координировал подключение клиентов, работу команды и партнёров, собирал и формализовывал требования, ставил задачи технической команде и сопровождал клиентов после запуска (апсейл, внедрение новых функций).",
+      "startIndex": 2635,
+      "endIndex": 2933,
+      "tabId": "t.0"
+    },
+    {
+      "text": "Достижения:",
+      "startIndex": 2933,
+      "endIndex": 2945,
+      "tabId": "t.0"
+    },
+    {
+      "text": "• Организовал внедрение сервиса QR-оплаты более чем в 600 ресторанах.",
+      "startIndex": 2945,
+      "endIndex": 3015,
+      "tabId": "t.0"
+    },
+    {
+      "text": "• На момент прихода в компанию процессы не были регламентированы, я проанализировал процесс подключения клиентов, выявил узкие места и стандартизировал ключевые этапы внедрения, в результате чего сократил сроки запуска клиентов на 35% и увеличил GMV клиентской базы в 18 раз,",
+      "startIndex": 3015,
+      "endIndex": 3291,
+      "tabId": "t.0"
+    },
+    {
+      "text": "• Увеличил выручку от собственной клиентской базы в 3 раза, что значительно превышает средние показатели компании, выявляя дополнительные потребности клиентов и организуя внедрение новых функций.",
+      "startIndex": 3291,
+      "endIndex": 3487,
+      "tabId": "t.0"
+    },
+    {
+      "text": "Июнь 2020 — Июль 2022",
+      "startIndex": 3492,
+      "endIndex": 3514,
+      "tabId": "t.0"
+    },
+    {
+      "text": "2 года 2 месяца",
+      "startIndex": 3514,
+      "endIndex": 3530,
+      "tabId": "t.0"
+    },
+    {
+      "text": "Мята Lounge ООО «Миловидов»",
+      "startIndex": 3531,
+      "endIndex": 3559,
+      "tabId": "t.0"
+    },
+    {
+      "text": "Москва, myataofficial.com/",
+      "startIndex": 3559,
+      "endIndex": 3586,
+      "tabId": "t.0"
+    },
+    {
+      "text": "Менеджер по запуску франчайзинговых точек",
+      "startIndex": 3586,
+      "endIndex": 3628,
+      "tabId": "t.0"
+    },
+    {
+      "text": "Управлял запуском франчайзинговых ресторанов и лаунж-баров от подписания договора до открытия объекта. Контролировал сроки, готовность бизнес-процессов и работу подрядчиков. Обеспечил запуск более 50 объектов в Москве, Московской области, регионах России и странах СНГ.",
+      "startIndex": 3628,
+      "endIndex": 3898,
+      "tabId": "t.0"
+    },
+    {
+      "text": "Август 2015 — Июнь 2018",
+      "startIndex": 3903,
+      "endIndex": 3927,
+      "tabId": "t.0"
+    },
+    {
+      "text": "2 года 11 месяцев",
+      "startIndex": 3927,
+      "endIndex": 3945,
+      "tabId": "t.0"
+    },
+    {
+      "text": "Электронный Город (Новотелеком)",
+      "startIndex": 3946,
+      "endIndex": 3978,
+      "tabId": "t.0"
+    },
+    {
+      "text": "Новосибирск, 2090000.ru/",
+      "startIndex": 3978,
+      "endIndex": 4003,
+      "tabId": "t.0"
+    },
+    {
+      "text": "Телекоммуникации\u000bМенеджер активных продаж",
+      "startIndex": 4003,
+      "endIndex": 4045,
+      "tabId": "t.0"
+    },
+    {
+      "text": "Продавал услуги домашнего интернета и телевидения. Установил рекорд отдела по объёму продаж и стал лучшим менеджером активных продаж по итогам 2017 года.",
+      "startIndex": 4045,
+      "endIndex": 4199,
+      "tabId": "t.0"
+    },
+    {
+      "text": "Март 2012 — Сентябрь 2013",
+      "startIndex": 4204,
+      "endIndex": 4230,
+      "tabId": "t.0"
+    },
+    {
+      "text": "1 год 7 месяцев",
+      "startIndex": 4230,
+      "endIndex": 4246,
+      "tabId": "t.0"
+    },
+    {
+      "text": "ОАО «Сбербанк России»",
+      "startIndex": 4247,
+      "endIndex": 4269,
+      "tabId": "t.0"
+    },
+    {
+      "text": "Новосибирск, sberbank.ru",
+      "startIndex": 4269,
+      "endIndex": 4294,
+      "tabId": "t.0"
+    },
+    {
+      "text": "Эксперт управления андеррайтинга физических лиц (ЦСКО, МЦА)",
+      "startIndex": 4294,
+      "endIndex": 4354,
+      "tabId": "t.0"
+    },
+    {
+      "text": "Анализировал кредитные заявки физических лиц и оценивал благонадёжность заёмщиков — до 100 заявок в день. Был включён в кадровый резерв руководителей и назначен помощником руководителя смены.",
+      "startIndex": 4354,
+      "endIndex": 4546,
+      "tabId": "t.0"
+    },
+    {
+      "text": "ОБРАЗОВАНИЕ",
+      "startIndex": 4548,
+      "endIndex": 4560,
+      "tabId": "t.0"
+    },
+    {
+      "text": "2011\u000bВысшее",
+      "startIndex": 4563,
+      "endIndex": 4575,
+      "tabId": "t.0"
+    },
+    {
+      "text": "Новосибирский государственный университет экономики и управления, Новосибирск",
+      "startIndex": 4576,
+      "endIndex": 4654,
+      "tabId": "t.0"
+    },
+    {
+      "text": "Институт менеджмента, Антикризисное управление",
+      "startIndex": 4654,
+      "endIndex": 4701,
+      "tabId": "t.0"
+    },
+    {
+      "text": "ПОВЫШЕНИЕ КВАЛИФИКАЦИИ, КУРСЫ",
+      "startIndex": 4702,
+      "endIndex": 4732,
+      "tabId": "t.0"
+    },
+    {
+      "text": "2026",
+      "startIndex": 4735,
+      "endIndex": 4740,
+      "tabId": "t.0"
+    },
+    {
+      "text": "Zerocoder: курс вайб-кодингу и по промпт-инжинирингу.",
+      "startIndex": 4741,
+      "endIndex": 4795,
+      "tabId": "t.0"
+    },
+    {
+      "text": "Zerocoder.ru",
+      "startIndex": 4795,
+      "endIndex": 4808,
+      "tabId": "t.0"
+    },
+    {
+      "text": "2025",
+      "startIndex": 4810,
+      "endIndex": 4815,
+      "tabId": "t.0"
+    },
+    {
+      "text": "Интенсив по разработке чат-ботов",
+      "startIndex": 4816,
+      "endIndex": 4849,
+      "tabId": "t.0"
+    },
+    {
+      "text": "Zerocoder.ru, Бот-нутрициолог с AI-ассистентом на Salebot",
+      "startIndex": 4849,
+      "endIndex": 4907,
+      "tabId": "t.0"
+    },
+    {
+      "text": "2013",
+      "startIndex": 4909,
+      "endIndex": 4914,
+      "tabId": "t.0"
+    },
+    {
+      "text": "Эффективные межличностные коммуникации",
+      "startIndex": 4915,
+      "endIndex": 4954,
+      "tabId": "t.0"
+    },
+    {
+      "text": "Сбербанк, Управление персоналом",
+      "startIndex": 4954,
+      "endIndex": 4986,
+      "tabId": "t.0"
+    },
+    {
+      "text": "2011",
+      "startIndex": 4988,
+      "endIndex": 4993,
+      "tabId": "t.0"
+    },
+    {
+      "text": "MBA Region",
+      "startIndex": 4994,
+      "endIndex": 5005,
+      "tabId": "t.0"
+    },
+    {
+      "text": "Федеральная программа \"Ты - предприниматель\", Бизнес-планирование. Образовательный проект MBA-Region для предпринимателей",
+      "startIndex": 5005,
+      "endIndex": 5127,
+      "tabId": "t.0"
+    },
+    {
+      "text": "ЯЗЫКИ",
+      "startIndex": 5128,
+      "endIndex": 5134,
+      "tabId": "t.0"
+    },
+    {
+      "text": "Русский — Родной",
+      "startIndex": 5134,
+      "endIndex": 5151,
+      "tabId": "t.0"
+    },
+    {
+      "text": "Английский – Intermediate",
+      "startIndex": 5151,
+      "endIndex": 5177,
+      "tabId": "t.0"
+    }
+  ]
+}

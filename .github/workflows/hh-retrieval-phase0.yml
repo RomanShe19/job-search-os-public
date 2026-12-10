@@ -1,0 +1,251 @@
+name: HH Retrieval Fixture CI
+
+on:
+  workflow_dispatch:
+
+# Historical branch fixture retained for regression:
+# - phase15/hh-live-verification
+
+permissions:
+  contents: read
+  statuses: write
+
+jobs:
+  fixture-verification:
+    if: ${{ false }} # Historical regression fixture only
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tools/hh_retrieval
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.11"
+
+      - id: install
+        continue-on-error: true
+        run: python -m pip install -e '.[dev]'
+      - id: cli
+        continue-on-error: true
+        run: |
+          hh-session-validate --help >/dev/null
+          hh-page-sanitize --help >/dev/null
+          hh-transport-a-smoke --help >/dev/null
+          hh-phase8-scope --help >/dev/null
+          hh-phase9-corpus --help >/dev/null
+          hh-phase10-ground-truth --help >/dev/null
+          hh-phase11-control-audit --help >/dev/null
+          hh-phase11-miss-attribution --help >/dev/null
+          hh-phase11-remediate --help >/dev/null
+          hh-phase11-remediate-v2 --help >/dev/null
+          hh-phase11-manual-remediate --help >/dev/null
+          hh-phase11-manual-remediate-v2 --help >/dev/null
+          hh-phase11-manual-remediate-v3 --help >/dev/null
+          hh-phase14-sourcing-handoff --help >/dev/null
+          hh-phase15-session-seal --help >/dev/null
+          hh-phase15-bootstrap --help >/dev/null
+          hh-phase15-live-verify --help >/dev/null
+          hh-phase15-browser-spike --help >/dev/null
+      - id: compile
+        continue-on-error: true
+        run: python -m compileall -q src tests
+      - id: guard
+        continue-on-error: true
+        run: |
+          PYTHONPATH=src python - <<'PY'
+          from hh_retrieval.runtime import LiveNetworkDenied, RuntimePolicy, require_live_hh_allowed
+
+          cloud_policy = RuntimePolicy(
+              execution_mode="local",
+              live_hh_enabled=True,
+              platform_risk_acknowledged=True,
+          )
+          try:
+              require_live_hh_allowed(
+                  cloud_policy,
+                  environ={"CI": "true", "GITHUB_ACTIONS": "true"},
+              )
+          except LiveNetworkDenied:
+              pass
+          else:
+              raise SystemExit("live HH guard unexpectedly allowed GitHub-hosted CI")
+
+          self_hosted_policy = RuntimePolicy(
+              execution_mode="self_hosted_actions",
+              live_hh_enabled=True,
+              platform_risk_acknowledged=True,
+              self_hosted_actions_allowed=True,
+          )
+          require_live_hh_allowed(
+              self_hosted_policy,
+              environ={
+                  "CI": "true",
+                  "GITHUB_ACTIONS": "true",
+                  "RUNNER_ENVIRONMENT": "self-hosted",
+              },
+          )
+          try:
+              require_live_hh_allowed(
+                  self_hosted_policy,
+                  environ={
+                      "CI": "true",
+                      "GITHUB_ACTIONS": "true",
+                      "RUNNER_ENVIRONMENT": "github-hosted",
+                      "HH_RUNNER_ENVIRONMENT": "self-hosted",
+                  },
+              )
+          except LiveNetworkDenied:
+              pass
+          else:
+              raise SystemExit("spoofed marker unexpectedly allowed GitHub-hosted live HH")
+          PY
+
+      - id: pytest_core
+        continue-on-error: true
+        run: python -m pytest -q tests/test_artifacts.py tests/test_completion.py tests/test_redaction.py tests/test_runtime.py tests/test_synthetic.py
+      - id: pytest_bootstrap
+        continue-on-error: true
+        run: python -m pytest -q tests/test_bootstrap.py
+      - id: pytest_phase1
+        continue-on-error: true
+        run: python -m pytest -q tests/test_phase1.py tests/test_phase1_cli.py tests/test_phase1_hardening.py
+      - id: pytest_phase2
+        continue-on-error: true
+        run: python -m pytest -q tests/test_phase2.py tests/test_phase2_adversarial.py tests/test_phase2_ultrareview.py
+      - id: pytest_phase3
+        continue-on-error: true
+        run: python -m pytest -q tests/test_phase3.py tests/test_phase3_ultrareview.py tests/test_phase3_ci_guard.py
+      - id: pytest_phase5
+        continue-on-error: true
+        run: python -m pytest -q tests/test_phase5.py tests/test_phase5_ultrareview.py
+      - id: pytest_phase6
+        continue-on-error: true
+        run: python -m pytest -q tests/test_phase6*.py
+      - id: pytest_phase7
+        continue-on-error: true
+        run: python -m pytest -q tests/test_phase7*.py
+      - id: pytest_phase8
+        continue-on-error: true
+        run: python -m pytest -q tests/test_phase8*.py
+      - id: pytest_phase9
+        continue-on-error: true
+        run: python -m pytest -q tests/test_phase9*.py
+      - id: pytest_phase10
+        continue-on-error: true
+        run: python -m pytest -q tests/test_phase10*.py
+      - id: pytest_phase11
+        continue-on-error: true
+        run: python -m pytest -q tests/test_phase11*.py
+      - id: pytest_phase14
+        continue-on-error: true
+        run: python -m pytest -q tests/test_phase14*.py
+      - id: pytest_phase15
+        continue-on-error: true
+        run: python -m pytest -q tests/test_phase15*.py
+      - id: pytest
+        continue-on-error: true
+        run: python -m pytest -q
+      - id: ruff
+        continue-on-error: true
+        run: ruff check .
+
+      - name: Publish diagnostic verification statuses
+        if: ${{ always() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET_SHA: ${{ github.sha }}
+          INSTALL: ${{ steps.install.outcome }}
+          CLI: ${{ steps.cli.outcome }}
+          COMPILE: ${{ steps.compile.outcome }}
+          GUARD: ${{ steps.guard.outcome }}
+          CORE: ${{ steps.pytest_core.outcome }}
+          BOOTSTRAP: ${{ steps.pytest_bootstrap.outcome }}
+          PHASE1: ${{ steps.pytest_phase1.outcome }}
+          PHASE2: ${{ steps.pytest_phase2.outcome }}
+          PHASE3: ${{ steps.pytest_phase3.outcome }}
+          PHASE5: ${{ steps.pytest_phase5.outcome }}
+          PHASE6: ${{ steps.pytest_phase6.outcome }}
+          PHASE7: ${{ steps.pytest_phase7.outcome }}
+          PHASE8: ${{ steps.pytest_phase8.outcome }}
+          PHASE9: ${{ steps.pytest_phase9.outcome }}
+          PHASE10: ${{ steps.pytest_phase10.outcome }}
+          PHASE11: ${{ steps.pytest_phase11.outcome }}
+          PHASE14: ${{ steps.pytest_phase14.outcome }}
+          PHASE15: ${{ steps.pytest_phase15.outcome }}
+          PYTEST: ${{ steps.pytest.outcome }}
+          RUFF: ${{ steps.ruff.outcome }}
+        run: |
+          publish_status() {
+            CONTEXT="$1"; OUTCOME="$2"
+            if [ "$OUTCOME" = "success" ]; then STATE=success; else STATE=failure; fi
+            curl --fail-with-body -sS -X POST \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/${{ github.repository }}/statuses/$TARGET_SHA" \
+              -d "{\"state\":\"$STATE\",\"context\":\"hh-retrieval/$CONTEXT\",\"description\":\"$CONTEXT=$OUTCOME\"}"
+          }
+          publish_status install "$INSTALL"
+          publish_status cli "$CLI"
+          publish_status compile "$COMPILE"
+          publish_status ci-guard "$GUARD"
+          publish_status pytest-core "$CORE"
+          publish_status pytest-bootstrap "$BOOTSTRAP"
+          publish_status pytest-phase1 "$PHASE1"
+          publish_status pytest-phase2 "$PHASE2"
+          publish_status pytest-phase3 "$PHASE3"
+          publish_status pytest-phase5 "$PHASE5"
+          publish_status pytest-phase6 "$PHASE6"
+          publish_status pytest-phase7 "$PHASE7"
+          publish_status pytest-phase8 "$PHASE8"
+          publish_status pytest-phase9 "$PHASE9"
+          publish_status pytest-phase10 "$PHASE10"
+          publish_status pytest-phase11 "$PHASE11"
+          publish_status pytest-phase14 "$PHASE14"
+          publish_status pytest-phase15 "$PHASE15"
+          publish_status pytest "$PYTEST"
+          publish_status ruff "$RUFF"
+
+      - name: Enforce final verification gate
+        if: ${{ always() }}
+        env:
+          INSTALL: ${{ steps.install.outcome }}
+          CLI: ${{ steps.cli.outcome }}
+          COMPILE: ${{ steps.compile.outcome }}
+          GUARD: ${{ steps.guard.outcome }}
+          CORE: ${{ steps.pytest_core.outcome }}
+          BOOTSTRAP: ${{ steps.pytest_bootstrap.outcome }}
+          PHASE1: ${{ steps.pytest_phase1.outcome }}
+          PHASE2: ${{ steps.pytest_phase2.outcome }}
+          PHASE3: ${{ steps.pytest_phase3.outcome }}
+          PHASE5: ${{ steps.pytest_phase5.outcome }}
+          PHASE6: ${{ steps.pytest_phase6.outcome }}
+          PHASE7: ${{ steps.pytest_phase7.outcome }}
+          PHASE8: ${{ steps.pytest_phase8.outcome }}
+          PHASE9: ${{ steps.pytest_phase9.outcome }}
+          PHASE10: ${{ steps.pytest_phase10.outcome }}
+          PHASE11: ${{ steps.pytest_phase11.outcome }}
+          PHASE14: ${{ steps.pytest_phase14.outcome }}
+          PHASE15: ${{ steps.pytest_phase15.outcome }}
+          PYTEST: ${{ steps.pytest.outcome }}
+          RUFF: ${{ steps.ruff.outcome }}
+        run: |
+          for outcome in "$INSTALL" "$CLI" "$COMPILE" "$GUARD" "$CORE" "$BOOTSTRAP" "$PHASE1" "$PHASE2" "$PHASE3" "$PHASE5" "$PHASE6" "$PHASE7" "$PHASE8" "$PHASE9" "$PHASE10" "$PHASE11" "$PHASE14" "$PHASE15" "$PYTEST" "$RUFF"; do
+            [ "$outcome" = "success" ] || exit 1
+          done
+
+      - name: Publish final verification status
+        if: ${{ always() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET_SHA: ${{ github.sha }}
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          if [ "$JOB_STATUS" = "success" ]; then STATE=success; else STATE=failure; fi
+          curl --fail-with-body -sS -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/statuses/$TARGET_SHA" \
+            -d "{\"state\":\"$STATE\",\"context\":\"hh-retrieval-fixture-ci\",\"description\":\"Phase 15 self-hosted live verification implementation\"}"

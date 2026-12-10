@@ -1,0 +1,15 @@
+.venv/
+.pytest_cache/
+.ruff_cache/
+**/__pycache__/
+*.py[cod]
+.runtime/
+.secrets/
+*.sqlite3
+*.db
+*.jsonl
+*.cookies
+cookies.txt
+*.hhraw.html
+*.hhraw.htm
+raw_hh/

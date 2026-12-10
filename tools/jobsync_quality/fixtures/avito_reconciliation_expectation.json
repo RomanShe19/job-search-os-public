@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "pilot_run_id": "AVITO-20260918T082059Z-a8378cef",
+  "pilot_head": "76a06136bbda777e5458b00636a13feb0f37c1c4",
+  "source_name": "Avito",
+  "source_url": "https://career.avito.com/vacancies/",
+  "candidate_packet_sha256": "f3237ccd21e82691ead0b4628911c9833b09c19036bc303f017fe73881374926",
+  "terminal_receipt_sha256": "8f1bb8e916a8a576448f727d69d9c9ebd9aa3203b922de3fe260c2e4a0ceb34b",
+  "expected_root_total": 134,
+  "expected_category_count": 19,
+  "expected_vacancy_count": 134,
+  "network": {
+    "allowed_host": "career.avito.com",
+    "max_requests": 20,
+    "timeout_seconds": 20,
+    "max_response_bytes": 2000000,
+    "allowed_content_type": "text/html"
+  }
+}

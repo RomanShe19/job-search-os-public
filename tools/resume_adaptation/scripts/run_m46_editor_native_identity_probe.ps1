@@ -1,0 +1,173 @@
+[CmdletBinding()]
+param(
+    [string]$TargetHead
+)
+
+Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop"
+
+$PackageRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
+$RepoRoot = (Resolve-Path (Join-Path $PackageRoot "..\..")).Path
+$CanonicalRuntime = Join-Path $PackageRoot ".runtime"
+$InnerRunnerName = "verify_m46_current_editor_native_identity_probe.ps1"
+
+$M37SafeName = "m37_current_native_value_schema_content_correlation_safe_report.json"
+$SafeReportName = "m46_current_editor_native_identity_safe_report.json"
+$PrivatePacketName = "m46_current_editor_native_identity.local.json"
+$ReceiptName = "m46_current_editor_native_identity_exact_head_receipt.json"
+$ExpectedM37SafeSha256 = "24469c93de5d2a53e18a1fefc687b1db7a6765e42392198838e7f4fc649dd1b7"
+
+function Invoke-GitText {
+    param(
+        [Parameter(Mandatory = $true)][string]$WorkingDirectory,
+        [Parameter(Mandatory = $true)][string[]]$Arguments
+    )
+    $output = @(& git -C $WorkingDirectory @Arguments 2>&1)
+    if ($LASTEXITCODE -ne 0) {
+        throw ("GIT_COMMAND_FAILED: git -C " + $WorkingDirectory + " " + ($Arguments -join " "))
+    }
+    return (($output | ForEach-Object { [string]$_ }) -join "`n").Trim()
+}
+
+function Get-FileSha256Lower {
+    param([Parameter(Mandatory = $true)][string]$Path)
+    return (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToLowerInvariant()
+}
+
+function Get-CandidateRoots {
+    $roots = New-Object System.Collections.Generic.List[string]
+    $roots.Add([IO.Path]::GetFullPath($RepoRoot))
+
+    $worktreeText = Invoke-GitText -WorkingDirectory $RepoRoot -Arguments @("worktree", "list", "--porcelain")
+    foreach ($line in @($worktreeText -split "`n")) {
+        if ($line -like "worktree *") {
+            $root = $line.Substring(9).Trim()
+            if (-not [string]::IsNullOrWhiteSpace($root) -and (Test-Path -LiteralPath $root -PathType Container)) {
+                $roots.Add([IO.Path]::GetFullPath($root))
+            }
+        }
+    }
+
+    $parent = Split-Path -Parent $RepoRoot
+    Get-ChildItem -LiteralPath $parent -Directory -Force -ErrorAction SilentlyContinue |
+        Where-Object { $_.Name -like "job-search-os*" } |
+        ForEach-Object { $roots.Add([IO.Path]::GetFullPath($_.FullName)) }
+
+    return @($roots | Sort-Object -Unique)
+}
+
+function Find-RuntimeArtifact {
+    param(
+        [Parameter(Mandatory = $true)][string]$FileName,
+        [Parameter(Mandatory = $true)][string]$ExpectedSha256,
+        [Parameter(Mandatory = $true)][string[]]$Roots
+    )
+    foreach ($root in $Roots) {
+        $runtime = Join-Path (Join-Path $root "tools\resume_adaptation") ".runtime"
+        $candidate = Join-Path $runtime $FileName
+        if (-not (Test-Path -LiteralPath $candidate -PathType Leaf)) { continue }
+        if ((Get-FileSha256Lower -Path $candidate) -eq $ExpectedSha256) { return $candidate }
+    }
+    throw ("M46_ACCEPTED_ARTIFACT_NOT_FOUND:" + $FileName)
+}
+
+$TempRoot = $null
+$ExitCode = 2
+
+try {
+    if ([string]::IsNullOrWhiteSpace($TargetHead)) {
+        $TargetHead = Invoke-GitText -WorkingDirectory $RepoRoot -Arguments @("rev-parse", "HEAD")
+    }
+    if ($TargetHead -notmatch "^[0-9a-f]{40}$") { throw "M46_BOOTSTRAP_TARGET_HEAD_INVALID" }
+
+    $roots = @(Get-CandidateRoots)
+    $SourceM37Safe = Find-RuntimeArtifact -FileName $M37SafeName -ExpectedSha256 $ExpectedM37SafeSha256 -Roots $roots
+
+    $stamp = [DateTime]::UtcNow.ToString("yyyyMMddTHHmmssZ")
+    $TempRoot = Join-Path $env:LOCALAPPDATA ("JobSearchOS\m46-editor-native-" + $TargetHead.Substring(0, 12) + "-" + $stamp)
+
+    & git -C $RepoRoot worktree add --detach $TempRoot $TargetHead
+    if ($LASTEXITCODE -ne 0) { throw ("M46_TEMP_WORKTREE_CREATE_FAILED: exit=" + $LASTEXITCODE) }
+
+    $TempHead = Invoke-GitText -WorkingDirectory $TempRoot -Arguments @("rev-parse", "HEAD")
+    if ($TempHead -ne $TargetHead) {
+        throw ("M46_TEMP_HEAD_MISMATCH: expected=" + $TargetHead + " actual=" + $TempHead)
+    }
+
+    $TempPackage = Join-Path $TempRoot "tools\resume_adaptation"
+    $TempRuntime = Join-Path $TempPackage ".runtime"
+    New-Item -ItemType Directory -Force -Path $TempRuntime | Out-Null
+
+    $TempM37Safe = Join-Path $TempRuntime $M37SafeName
+    Copy-Item -LiteralPath $SourceM37Safe -Destination $TempM37Safe -Force
+    if ((Get-FileSha256Lower -Path $TempM37Safe) -ne $ExpectedM37SafeSha256) {
+        throw "M46_COPIED_M37_SAFE_HASH_MISMATCH"
+    }
+
+    $TempStatus = Invoke-GitText -WorkingDirectory $TempRoot -Arguments @("status", "--porcelain=v1", "--untracked-files=all")
+    if (-not [string]::IsNullOrWhiteSpace($TempStatus)) {
+        throw ("M46_TEMP_WORKTREE_NOT_CLEAN:`n" + $TempStatus)
+    }
+
+    $TempRunner = Join-Path $TempPackage ("scripts\" + $InnerRunnerName)
+    if (-not (Test-Path -LiteralPath $TempRunner -PathType Leaf)) {
+        throw "M46_INNER_RUNNER_MISSING"
+    }
+
+    & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $TempRunner
+    $InnerExit = $LASTEXITCODE
+    $TempReceipt = Join-Path $TempRuntime $ReceiptName
+    $TempSafeReport = Join-Path $TempRuntime $SafeReportName
+    $TempPrivatePacket = Join-Path $TempRuntime $PrivatePacketName
+
+    if ($InnerExit -ne 0) {
+        if (Test-Path -LiteralPath $TempReceipt -PathType Leaf) {
+            Get-Content -LiteralPath $TempReceipt -Raw -Encoding UTF8 | Write-Host
+        }
+        throw ("M46_ACCEPTANCE_STOPPED_SAFE: exit=" + $InnerExit)
+    }
+    foreach ($path in @($TempReceipt, $TempSafeReport, $TempPrivatePacket)) {
+        if (-not (Test-Path -LiteralPath $path -PathType Leaf)) {
+            throw ("M46_OUTPUT_MISSING_AFTER_PASS:" + $path)
+        }
+    }
+
+    New-Item -ItemType Directory -Force -Path $CanonicalRuntime | Out-Null
+    Copy-Item -LiteralPath $TempReceipt -Destination (Join-Path $CanonicalRuntime $ReceiptName) -Force
+    Copy-Item -LiteralPath $TempSafeReport -Destination (Join-Path $CanonicalRuntime $SafeReportName) -Force
+    Copy-Item -LiteralPath $TempPrivatePacket -Destination (Join-Path $CanonicalRuntime $PrivatePacketName) -Force
+
+    $receipt = Get-Content -LiteralPath $TempReceipt -Raw -Encoding UTF8 | ConvertFrom-Json
+    $result = [ordered]@{
+        schema_version = 1
+        state = "PASS"
+        head_sha = $TargetHead
+        source_m37_safe_report_sha256 = [string]$receipt.source_m37_safe_report_sha256
+        safe_report_sha256 = [string]$receipt.safe_report_sha256
+        private_packet_sha256 = [string]$receipt.private_packet_sha256
+        authenticated_get_count = [int]$receipt.authenticated_get_count
+        native_value_schema_ready_count = [int]$receipt.native_value_schema_ready_count
+        mutable_editor_mapping_ready_count = [int]$receipt.mutable_editor_mapping_ready_count
+        preserve_native_identity_ready_count = [int]$receipt.preserve_native_identity_ready_count
+        remaining_stage2_blockers = @($receipt.remaining_stage2_blockers)
+        external_write_count = [int]$receipt.external_write_count
+        pipeline_write_count = [int]$receipt.pipeline_write_count
+        hh_mutation_count = [int]$receipt.hh_mutation_count
+        materialization_authority = [bool]$receipt.materialization_authority
+        mutation_authority = [bool]$receipt.mutation_authority
+    }
+    Write-Host ($result | ConvertTo-Json -Compress -Depth 10)
+    $ExitCode = 0
+}
+catch {
+    [Console]::Error.WriteLine([string]$_.Exception.Message)
+    $ExitCode = 2
+}
+finally {
+    if ($null -ne $TempRoot -and -not [string]::IsNullOrWhiteSpace([string]$TempRoot) -and (Test-Path -LiteralPath $TempRoot -PathType Container)) {
+        & git -C $RepoRoot worktree remove --force $TempRoot | Out-Null
+    }
+    & git -C $RepoRoot worktree prune | Out-Null
+}
+
+exit $ExitCode

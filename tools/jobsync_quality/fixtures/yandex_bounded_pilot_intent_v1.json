@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "pilot_id": "YANDEX-B3-PM-20260919-V1",
+  "purpose": "Bounded read-only characterization of the current official Yandex project-manager and technical-manager listing surface",
+  "source_name": "Яндекс",
+  "source_registry_blob_sha": "3bd94134fa321dc75c04f2c9c5a3ad570fc2e154",
+  "source_registry_entry_ref": "research/SOURCE_REGISTRY.md@3bd94134fa321dc75c04f2c9c5a3ad570fc2e154#Tier1:Яндекс",
+  "value": {
+    "value_unit_ref": "one Yandex project/technical-management corporate sweep with exact current vacancy identities and proven enumeration mechanics",
+    "baseline_ref": "research/sourcing/BATCH_002_SOURCE_SWEEP_LOG.md",
+    "baseline_blob_sha": "a23bde40fbb9576092913e7206451baf84b8e840",
+    "baseline_coverage_state": "COMPLETE_WITH_LIMITATIONS",
+    "baseline_source_specific_exact_count": null,
+    "problem": "Historical Tier 1 sweep evidence did not preserve a source-specific exact Yandex project-management enumeration or reusable pagination proof",
+    "hypothesis": "The official profession filter can provide a current exact vacancy sample and expose the remaining pagination seam needed for a later exhaustive adapter",
+    "metric": "unique exact current vacancy URLs observed on the official project/technical-manager surface plus explicit pagination-completeness state",
+    "go_threshold": "current exact identities are parsed and a separate later reconciliation proves exhaustive pagination before production authority",
+    "kill_or_defer_criterion": "no exact current identities, challenge/access block, parser uncertainty, or pagination mechanics that cannot be independently reconciled",
+    "production_value_threshold_ref": "JOBSYNC_CEO_COUNCIL_IMPLEMENTATION_PLAN_2026-09-17.md#2.1"
+  },
+  "scope": {
+    "description": "Exactly one GET of the official Yandex project-manager and technical-manager profession filter; collect exact current listing identities; do not claim exhaustive coverage or fetch detail pages",
+    "stop_condition": "Stop after the first terminal listing response and one exact-link parse; pagination remains explicitly UNPROVEN"
+  },
+  "route_smoke": {
+    "state": "PROVEN_PUBLIC",
+    "url": "https://yandex.ru/jobs/vacancies?profession=project-manager&profession=tech-manager",
+    "checked_at": "2026-09-19T12:12:00Z",
+    "official_source": true
+  },
+  "network": {
+    "method": "GET",
+    "allowed_hosts": [
+      "yandex.ru"
+    ],
+    "max_requests": 1,
+    "max_traversal_steps": 1,
+    "timeout_seconds": 20,
+    "max_retries": 0,
+    "max_redirects": 0,
+    "max_response_bytes": 3000000,
+    "allowed_content_types": [
+      "text/html"
+    ]
+  },
+  "authority": {
+    "public_source_basis": "Current official Yandex project/technical-management vacancy filter verified as public on 2026-09-19",
+    "requires_credentials": false,
+    "requires_session": false
+  },
+  "retention": {
+    "commit_raw_full_site": false,
+    "commit_authenticated_content": false,
+    "local_retention_hours": 0
+  },
+  "writes": {
+    "pipeline": false,
+    "application_log": false,
+    "source_sweep_log": false,
+    "employer_site": false
+  },
+  "prohibited_features": {
+    "captcha_solving": false,
+    "proxy_rotation": false,
+    "stealth_escalation": false,
+    "webdriver_cdp": false,
+    "fingerprint_spoofing": false
+  }
+}
