@@ -60,7 +60,7 @@ HeadHunter — основной P0-источник вакансий для Job 
 
 ### Архитектура и ключевые модули
 - **Точка входа (Linux VPS):** [`hh-vps`](../../../hh-vps) → [`tools/hh_retrieval/src/hh_retrieval/vps_operator_cli.py`](../../../tools/hh_retrieval/src/hh_retrieval/vps_operator_cli.py)
-- **Историческая Windows-обёртка:** [`hh.ps1`](../../../hh.ps1) (`process`, `recover`, `status`, `qualify`, `verify`)
+- **Историческая Windows-обёртка:** `hh.ps1` (legacy Windows wrapper, в приватном репо) (`process`, `recover`, `status`, `qualify`, `verify`)
 - **Браузерное расширение:** `tools/hh_retrieval/browser_extension/phase15_native/`
 - **Сбор и транспорт:** `browser_search_transport.py`, `browser_exact_transport.py`, `vps_extension_launcher.py`, `phase10.py`, `phase15_extension_runtime.py`
 - **Квалификация и верификация:** `qualification_fastpath.py`, `qualification_codex.py`, `verification_service.py`, `verification_codex.py`, `verification_semantic_cache.py`, `preparation_verifier.py`
@@ -97,9 +97,9 @@ HeadHunter — основной P0-источник вакансий для Job 
 
 ## Связанные канонические документы
 
-- [Четыре действия HH (продуктовый контракт)](../../../research/process/HH_FOUR_ACTION_OPERATOR_PRODUCT_DECISION_2026-10-16.md)
-- [План исполнения Mode B v4 (Linux VPS и 8/8 amendment, статус PRODUCT_COMPLETE)](../../../research/process/JOB_SEARCH_OS_MODE_B_EXECUTION_PLAN_2026-12-03.md)
-- [HH Chromium Extension Transport Lock](../../../research/process/HH_CHROMIUM_EXTENSION_TRANSPORT_LOCK_2026-10-04.md)
-- [Авторизация Chromium на VPS](../../../research/process/HH_VPS_CHROMIUM_AUTHORIZATION_2026-10-16.md)
+- Четыре действия HH (продуктовый контракт) (`research/process/HH_FOUR_ACTION_OPERATOR_PRODUCT_DECISION_2026-10-16.md` — приватный operational-артефакт, исключён из публичного зеркала)
+- План исполнения Mode B v4 (Linux VPS и 8/8 amendment, статус PRODUCT_COMPLETE) (`research/process/JOB_SEARCH_OS_MODE_B_EXECUTION_PLAN_2026-12-03.md` — приватный operational-артефакт, исключён из публичного зеркала)
+- HH Chromium Extension Transport Lock (`research/process/HH_CHROMIUM_EXTENSION_TRANSPORT_LOCK_2026-10-04.md` — приватный operational-артефакт, исключён из публичного зеркала)
+- Авторизация Chromium на VPS (`research/process/HH_VPS_CHROMIUM_AUTHORIZATION_2026-10-16.md` — приватный operational-артефакт, исключён из публичного зеркала)
 - [Технический README пакета `tools/hh_retrieval`](../../../tools/hh_retrieval/README.md)
 - [Инструкции безопасности рантайма `tools/hh_retrieval/AGENTS.md`](../../../tools/hh_retrieval/AGENTS.md)

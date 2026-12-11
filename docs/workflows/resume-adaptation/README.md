@@ -35,7 +35,7 @@
 - Запрещена повторная отправка известного неканонического legacy-резюме (`sha256:4c308383…`).
 
 ### 2. Контракт достоверности фактов (Master V2 & FactRefs)
-- Единственный источник правды о кандидате — Master Google Doc и [`research/CANDIDATE_EVIDENCE_REGISTRY.md`](../../../research/CANDIDATE_EVIDENCE_REGISTRY.md).
+- Единственный источник правды о кандидате — Master Google Doc и [Шаблон реестра доказанных фактов (`templates/CANDIDATE_EVIDENCE_REGISTRY.example.md`)](../../../templates/CANDIDATE_EVIDENCE_REGISTRY.example.md).
 - Запрещено придумывать компании, даты, должности, метрики или технологии; все утверждения в письмах и адаптированных материалах трассируются к `FactRefs`.
 - Сохраняются ровно 5 исторических мест работы и точные факты опыта.
 
@@ -83,9 +83,9 @@ ruff check .
 
 ## Связанные канонические документы
 
-- [ADR-137: стабильные семантические семейства HH](../../../research/process/HH_RESUME_POOL_PRODUCT_DECISION_2026-10-08.md)
-- [Application Pre-Send Gate](../../../research/process/APPLICATION_PRE_SEND_GATE.md)
-- [Правила сопроводительных писем](../../../research/process/COVER_LETTER_RULES.md)
-- [Ремедиация релевантности tech stack (11.11.2026)](../../../research/process/COVER_LETTER_TECH_STACK_RELEVANCE_REMEDIATION_2026-11-11.md)
-- [Реестр доказанных фактов кандидата](../../../research/CANDIDATE_EVIDENCE_REGISTRY.md)
+- ADR-137: стабильные семантические семейства HH (`research/process/HH_RESUME_POOL_PRODUCT_DECISION_2026-10-08.md` — приватный operational-артефакт, исключён из публичного зеркала)
+- Application Pre-Send Gate (`research/process/APPLICATION_PRE_SEND_GATE.md` — приватный operational-артефакт, исключён из публичного зеркала)
+- Правила сопроводительных писем (`research/process/COVER_LETTER_RULES.md` — приватный operational-артефакт, исключён из публичного зеркала)
+- Ремедиация релевантности tech stack (11.11.2026) (`research/process/COVER_LETTER_TECH_STACK_RELEVANCE_REMEDIATION_2026-11-11.md` — приватный operational-артефакт, исключён из публичного зеркала)
+- [Шаблон реестра доказанных фактов (`templates/CANDIDATE_EVIDENCE_REGISTRY.example.md`)](../../../templates/CANDIDATE_EVIDENCE_REGISTRY.example.md)
 - [Технический README пакета `tools/resume_adaptation`](../../../tools/resume_adaptation/README.md)

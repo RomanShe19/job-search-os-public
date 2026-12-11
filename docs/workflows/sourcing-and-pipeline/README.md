@@ -65,9 +65,9 @@
 
 ## Связанные канонические документы
 
-- [Контекст и стратегия проекта (`PROJECT_CONTEXT.md`)](../../../PROJECT_CONTEXT.md)
-- [Полный процесс Sourcing v2.1](../../../research/process/SOURCING_PROCESS_V2_1.md)
-- [Обязательные гейты Sourcing v2.1](../../../research/SOURCING_GATES.md)
-- [Реестр источников вакансий](../../../research/SOURCE_REGISTRY.md)
-- [Спецификация структуры репозитория и Google Sheets](../../superpowers/specs/2026-08-17-job-search-os-structure-and-sheets-design.md)
-- [Авторизация Google Sheets на VPS](../../../research/process/HH_ISSUE147_VPS_SHEETS_AUTHORIZATION_ACCEPTANCE_2026-10-17.md)
+- [Шаблон контекста и Search Scope (`PROJECT_CONTEXT.example.md`)](../../../PROJECT_CONTEXT.example.md)
+- Полный процесс Sourcing v2.1 (`research/process/SOURCING_PROCESS_V2_1.md` — приватный operational-артефакт, исключён из публичного зеркала)
+- Обязательные гейты Sourcing v2.1 (`research/SOURCING_GATES.md` — приватный operational-артефакт, исключён из публичного зеркала)
+- Реестр источников вакансий (`research/SOURCE_REGISTRY.md` — приватный operational-артефакт, исключён из публичного зеркала)
+- Спецификация структуры репозитория и Google Sheets (`superpowers/specs/2026-08-17-job-search-os-structure-and-sheets-design.md` — приватный operational-артефакт, исключён из публичного зеркала)
+- Авторизация Google Sheets на VPS (`research/process/HH_ISSUE147_VPS_SHEETS_AUTHORIZATION_ACCEPTANCE_2026-10-17.md` — приватный operational-артефакт, исключён из публичного зеркала)

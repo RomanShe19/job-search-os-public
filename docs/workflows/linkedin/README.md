@@ -51,7 +51,7 @@ LinkedIn в Job Search OS используется не для холодног�
 ### Ключевые модули и файлы
 - **CLI-вход:** [`jobsync-vps`](../../../jobsync-vps) (`linkedin-sweep`, `linkedin-outreach-check`, `linkedin-draft-queue`) → [`tools/jobsync_quality/jobsync_quality/vps_control_surface.py`](../../../tools/jobsync_quality/jobsync_quality/vps_control_surface.py)
 - **Реализация:** [`tools/jobsync_quality/jobsync_quality/linkedin_workflow.py`](../../../tools/jobsync_quality/jobsync_quality/linkedin_workflow.py)
-- **Операционные регламенты:** [`research/linkedin/README.md`](../../../research/linkedin/README.md), `V1_RUNBOOK.md`, `OUTREACH.md`, `CONNECTION_POOL.md`, `POST_REJECTION_NETWORKING.md`, `PEOPLE_RESEARCH.md`, `INTERVIEW_INTELLIGENCE.md`, `MEASUREMENT.md`.
+- **Операционные регламенты:** `research/linkedin/README.md` *(приватный operational-артефакт, исключён из публичного зеркала)*, `V1_RUNBOOK.md`, `OUTREACH.md`, `CONNECTION_POOL.md`, `POST_REJECTION_NETWORKING.md`, `PEOPLE_RESEARCH.md`, `INTERVIEW_INTELLIGENCE.md`, `MEASUREMENT.md`.
 - **Локальное хранилище артефактов:** `<state_root>/jobsync/linkedin_latest.json` (вне Git).
 
 ### Примеры команд (Linux VPS)
@@ -74,6 +74,6 @@ LinkedIn в Job Search OS используется не для холодног�
 
 ## Связанные канонические документы
 
-- [Канонический модуль LinkedIn (`research/linkedin/README.md`)](../../../research/linkedin/README.md)
+- Канонический модуль LinkedIn (`research/linkedin/README.md`) *(приватный operational-артефакт, исключён из публичного зеркала)*
 - [JobSync: корпоративные порталы и центр управления](../jobsync-corporate-portals/README.md)
 - [Sourcing v2.1 и воронка Pipeline](../sourcing-and-pipeline/README.md)

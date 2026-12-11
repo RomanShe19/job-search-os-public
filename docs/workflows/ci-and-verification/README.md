@@ -26,7 +26,7 @@
 - `ruff check .` — проверка стиля, импортов и типовых дефектов по всем пакетам.
 
 ### 3. Семантические evals
-- [`research/evals/hh-mvpb/README.md`](../../../research/evals/hh-mvpb/README.md) — эталонная проверка качества лёгкой квалификации `MVP-B`.
+- `research/evals/hh-mvpb/README.md` *(приватный operational-артефакт, исключён из публичного зеркала)* — эталонная проверка качества лёгкой квалификации `MVP-B`.
 - `research/evals/hh-mvpc/` — проверка глубокой квалификации по полному описанию вакансии `MVP-C`.
 
 ### 4. GitHub Actions Workflows (`.github/workflows/`)
@@ -69,13 +69,13 @@ ruff check .
 ### Политика санитизации и безопасности CI
 - В GitHub и CI **строго запрещено** хранить или передавать: cookies, cURL/session-материалы, заголовки авторизации, сырой авторизованный HTML, DPAPI-хранилища, локальные SQLite-базы и массовые тексты полных JD.
 - Для автоматических тестов используются только фикстуры классов `SYNTHETIC` и `SANITIZED_PUBLIC`.
-- Docs-only изменения проходят облегчённую проверку по политике из [`research/SOURCING_GATES.md`](../../../research/SOURCING_GATES.md).
+- Docs-only изменения проходят облегчённую проверку по политике из `research/SOURCING_GATES.md` *(приватный operational-артефакт, исключён из публичного зеркала)*.
 
 ---
 
 ## Связанные канонические документы
 
-- [Корневой роутер и Definition of Done (`AGENTS.md`)](../../../AGENTS.md)
-- [Аудит гигиены репозитория и архива](../../../research/process/REPO_HYGIENE_AUDIT_2026-12-04.md)
-- [Eval-контракт `hh-mvpb`](../../../research/evals/hh-mvpb/README.md)
-- [Архив старых CI-workflows](../../../.github/workflows-archive/README.md)
+- Корневой роутер и Definition of Done (`AGENTS.md`) *(приватный operational-артефакт, исключён из публичного зеркала)*
+- Аудит гигиены репозитория и архива (`research/process/REPO_HYGIENE_AUDIT_2026-12-04.md` — приватный operational-артефакт, исключён из публичного зеркала)
+- Eval-контракт `hh-mvpb` (`research/evals/hh-mvpb/README.md` — приватный operational-артефакт, исключён из публичного зеркала)
+- Архив старых CI-workflows (`github/workflows-archive/README.md` — приватный operational-артефакт, исключён из публичного зеркала)

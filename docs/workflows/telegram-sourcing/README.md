@@ -61,6 +61,6 @@ Workflow **Telegram Sourcing** решает эту задачу:
 
 ## Связанные канонические документы
 
-- [Реестр источников вакансий](../../../research/SOURCE_REGISTRY.md)
+- Реестр источников вакансий (`research/SOURCE_REGISTRY.md` — приватный operational-артефакт, исключён из публичного зеркала)
 - [JobSync: корпоративные порталы и центр управления](../jobsync-corporate-portals/README.md)
 - [Sourcing v2.1 и воронка Pipeline](../sourcing-and-pipeline/README.md)

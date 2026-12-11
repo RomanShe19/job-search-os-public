@@ -40,22 +40,22 @@ Workflow **Interviews** делает подготовку и разбор соб
 ## Техническое описание
 
 ### Структура артефактов (`research/interviews/`)
-- **Каноническая точка входа:** [`research/interviews/README.md`](../../../research/interviews/README.md) — содержит актуальный протокол, список пакетов и накопленные устойчивые выводы.
+- **Каноническая точка входа:** `research/interviews/README.md` *(приватный operational-артефакт, исключён из публичного зеркала)* — содержит актуальный протокол, список пакетов и накопленные устойчивые выводы.
 - **Исследования форматов и общие prep-матрицы:** `*_RESEARCH.md`, `*_PREP.md`.
 - **Пакеты ответов по конкретным вакансиям:** `*_PACK_<ROLE>_<ID>.md`.
 - **Разборы завершённых собеседований:** `*_INTERVIEW_REVIEW*.md`.
 
 ### Порядок работы агента перед интервью
-1. Сверить актуальную вакансию и каноническое CV ([`research/CANDIDATE_EVIDENCE_REGISTRY.md`](../../../research/CANDIDATE_EVIDENCE_REGISTRY.md)).
-2. Прочитать [`research/interviews/README.md`](../../../research/interviews/README.md) и последний релевантный review.
-3. При наличии подтверждённого интервьюера — опционально выполнить ограниченный разбор профиля по [`research/linkedin/INTERVIEW_INTELLIGENCE.md`](../../../research/linkedin/INTERVIEW_INTELLIGENCE.md).
+1. Сверить актуальную вакансию и каноническое CV ([Шаблон реестра доказанных фактов (`templates/CANDIDATE_EVIDENCE_REGISTRY.example.md`)](../../../templates/CANDIDATE_EVIDENCE_REGISTRY.example.md)).
+2. Прочитать `research/interviews/README.md` *(приватный operational-артефакт, исключён из публичного зеркала)* и последний релевантный review.
+3. При наличии подтверждённого интервьюера — опционально выполнить ограниченный разбор профиля по `research/linkedin/INTERVIEW_INTELLIGENCE.md` *(приватный operational-артефакт, исключён из публичного зеркала)*.
 4. Применить правила тона из `.agents/redpolitika.md` ко всем формулировкам ответов.
 
 ---
 
 ## Связанные канонические документы
 
-- [Канонический раздел интервью (`research/interviews/README.md`)](../../../research/interviews/README.md)
-- [Реестр доказанных фактов кандидата](../../../research/CANDIDATE_EVIDENCE_REGISTRY.md)
-- [LinkedIn Interview Intelligence](../../../research/linkedin/INTERVIEW_INTELLIGENCE.md)
+- Канонический раздел интервью (`research/interviews/README.md`) *(приватный operational-артефакт, исключён из публичного зеркала)*
+- [Шаблон реестра доказанных фактов (`templates/CANDIDATE_EVIDENCE_REGISTRY.example.md`)](../../../templates/CANDIDATE_EVIDENCE_REGISTRY.example.md)
+- LinkedIn Interview Intelligence (`research/linkedin/INTERVIEW_INTELLIGENCE.md` — приватный operational-артефакт, исключён из публичного зеркала)
 - [Sourcing v2.1 и воронка Pipeline](../sourcing-and-pipeline/README.md)

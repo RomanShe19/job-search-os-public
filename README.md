@@ -139,7 +139,11 @@ job-search-os/
 
 ## Основные точки входа в документацию
 
-- [Стратегия и Search Scope (`PROJECT_CONTEXT.md`)](PROJECT_CONTEXT.md)
-- [Индекс действующих процессов (`research/process/INDEX.md`)](research/process/INDEX.md)
-- [Роутер для AI-агентов и Definition of Done (`AGENTS.md`)](AGENTS.md)
-- [План исполнения Mode B v4 (`PRODUCT_COMPLETE`)](research/process/JOB_SEARCH_OS_MODE_B_EXECUTION_PLAN_2026-12-03.md)
+- [Шаблон стратегии и Search Scope (`PROJECT_CONTEXT.example.md`)](PROJECT_CONTEXT.example.md)
+- [Шаблон реестра фактов кандидата (`templates/CANDIDATE_EVIDENCE_REGISTRY.example.md`)](templates/CANDIDATE_EVIDENCE_REGISTRY.example.md)
+- [Канонический шаблон сопроводительного письма (`templates/COVER_LETTER.md`)](templates/COVER_LETTER.md)
+- [HH Four-Action конвейер (`docs/workflows/hh-four-action/README.md`)](docs/workflows/hh-four-action/README.md)
+- [Адаптация резюме и письма ADR-137 (`docs/workflows/resume-adaptation/README.md`)](docs/workflows/resume-adaptation/README.md)
+- [JobSync и центр управления (`docs/workflows/jobsync-corporate-portals/README.md`)](docs/workflows/jobsync-corporate-portals/README.md)
+- [CI, тестирование и верификация (`docs/workflows/ci-and-verification/README.md`)](docs/workflows/ci-and-verification/README.md)
+- [Лицензия MIT (`LICENSE`)](LICENSE)

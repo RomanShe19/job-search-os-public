@@ -61,7 +61,7 @@
 
 ### Архитектура и ключевые модули
 - **Точка входа (Linux VPS):** [`jobsync-vps`](../../../jobsync-vps) → [`tools/jobsync_quality/jobsync_quality/vps_control_surface.py`](../../../tools/jobsync_quality/jobsync_quality/vps_control_surface.py)
-- **Windows-обёртка (legacy):** [`jobsync.ps1`](../../../jobsync.ps1)
+- **Windows-обёртка (legacy):** `jobsync.ps1` (legacy Windows wrapper, в приватном репо)
 - **Адаптеры и sweep:** `linux_portal_adapters.py`, `linux_sweep.py`, `salary_filter.py`, `pipeline_readonly_slice.py`
 - **Корпоративное здоровье и Gate BR:** `corporate_source_health_read_model.py`, `phase5_corporate_status_view.py`, `phase6_agent_read_interface.py`, `avito_*`, `sber_*`, `yandex_pilot.py`, `kontur_pilot.py`
 - **Оффлайн-контракты:** `contracts.py`, `application_state.py`, `pilot_safety.py`, `submission_snapshot.py`
@@ -89,7 +89,7 @@
 
 ## Связанные канонические документы
 
-- [Решение CEO Council по JobSync](../../../research/process/JOBSYNC_CEO_COUNCIL_DECISION_2026-09-17.md)
-- [Стандарт доказуемого полного охвата Tier 1–1B v1](../../../research/process/TIER1_1B_CORPORATE_PASS_STANDARD_V1.md)
-- [Реестр источников вакансий](../../../research/SOURCE_REGISTRY.md)
+- Решение CEO Council по JobSync (`research/process/JOBSYNC_CEO_COUNCIL_DECISION_2026-09-17.md` — приватный operational-артефакт, исключён из публичного зеркала)
+- Стандарт доказуемого полного охвата Tier 1–1B v1 (`research/process/TIER1_1B_CORPORATE_PASS_STANDARD_V1.md` — приватный operational-артефакт, исключён из публичного зеркала)
+- Реестр источников вакансий (`research/SOURCE_REGISTRY.md` — приватный operational-артефакт, исключён из публичного зеркала)
 - [Технический README пакета `tools/jobsync_quality`](../../../tools/jobsync_quality/README.md)
